@@ -1,0 +1,15 @@
+FC27 Lineup Bot · Pólvora Games — paquete para subir
+
+1) Subir a GitHub Pages
+   - Crea un repositorio público (ej. fc27-bot) y sube TODOS los archivos de esta carpeta a la raíz (index.html, manifest.webmanifest, sw.js, íconos, logo.webp).
+   - Settings > Pages > Source: «Deploy from a branch» > main / (root) > Save.
+   - Tu página quedará en https://TU-USUARIO.github.io/fc27-bot/
+
+2) Instalar en el celular
+   - Abre esa dirección en Chrome > menú ⋮ > «Instalar app» (o «Agregar a pantalla de inicio»).
+
+3) Sacar el APK
+   - Entra a https://www.pwabuilder.com , pega la dirección de tu página, toca «Package for stores» > Android.
+   - Descarga el paquete; el .apk/.aab viene dentro del zip.
+
+Los íconos: icon-512.png (normal), icon-maskable-512.png (para recortes redondos de Android), apple-touch-icon.png.
