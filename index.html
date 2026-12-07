@@ -652,6 +652,847 @@ const KG={
 '4-3-1-2':{build:'Balanceado',line:'Equilibrado',lv:60,code:'poBzaN5vznVq (el texto de la guía da otro, ooAyZM4uymMp: verifica en el juego)',tip:'Pasa rápido por el mediapunta y mantén al Contención en el centro.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced']],MCD:[['Holding','Defend']],MCO:[['Shadow Striker','Attack']],DC:[['Advanced Forward','Attack']]}},
 '4-1-2-1-2':{build:'Balanceado',line:'Equilibrado',lv:60,code:'zwM9k3L79xf&',tip:'No subas a los dos laterales a la vez salvo que necesites gol.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Balanced'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MCD:[['Holding','Defend']],MC:[['Box-to-Box','Balanced']],MCO:[['Shadow Striker','Attack']],DC:[['Advanced Forward','Attack']]}},
 '4-2-3-1':{build:'Balanceado',line:'Equilibrado',lv:60,code:'xYJb3Bj37tdy',tip:'Los dos pivotes son pase seguro; no bajes la línea de más al ir ganando.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend'],['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Deep-Lying Playmaker','Build-Up']],BANDA:[['Inside Forward','Balanced']],MCO:[['Playmaker','Balanced']],DC:[['Advanced Forward','Attack']]}}};
+const U7={
+'4-4-1-1':{build:'Balanceado',line:'Equilibrado',lv:60,code:'3#Rh9739Bzj4',tip:'Mejor formación en general y la más usada (~31%). Laterales en Defender y los dos CM sin subir a la vez.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced']],BANDA:[['Inside Forward','Balanced']],MCO:[['Playmaker','Balanced']],DC:[['Advanced Forward','Attack']]}},
+'4-2-1-3':{build:'Balanceado',line:'Equilibrado',lv:60,code:'HZjHoN5NRDz#',tip:'Úsala si tus mejores cartas son extremos; los laterales en Defender cubren la amplitud.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Deep-Lying Playmaker','Build-Up']],MCO:[['Playmaker','Balanced']],BANDA:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]}},
+'4-4-2':{build:'Balanceado',line:'Equilibrado',lv:55,code:'34RBA73@B173',tip:'La más ofensiva y buena para empezar; con 55 de línea (los pros usan ~60). Riesgo si ambos CM y un lateral suben.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Balanced']],DFC:[['Defender','Defend']],BANDA:[['Inside Forward','Balanced']],MC:[['Box-to-Box','Balanced']],DC:[['Advanced Forward','Attack']]}},
+'4-2-3-1':{build:'Balanceado',line:'Equilibrado',lv:60,code:'zYLd5D$79xf&',tip:'Versión abierta para posesión y jugadas pacientes; el CAM conecta todo, no es para transiciones inmediatas.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Balanced']],DFC:[['Defender','Defend']],MCD:[['Deep-Lying Playmaker','Build-Up']],BANDA:[['Inside Forward','Balanced']],MCO:[['Playmaker','Balanced']],DC:[['Advanced Forward','Attack']]}}};
+function u7Role(f,key,n){const g=U7[f]&&U7[f].r[key];return g?g[Math.min(n,g.length)-1]:null}
+function kgRole(f,key,n){const g=KG[f]&&KG[f].r[key];return g?g[Math.min(n,g.length)-1]:null}
+const RBG={
+'4-4-1-1':{who:'Tekkz',build:'Pase corto',line:'Elevado',lv:61,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Balanced'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MC:[['Deep-Lying Playmaker','Build-Up']],MCO:[['Playmaker','Balanced']],BANDA:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]}},
+'4-3-1-2':{who:'RedLac',build:null,line:null,lv:null,r:{POR:[['Sweeper Keeper','Balanced']],LAT:[['Fullback','Balanced'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced']],MCD:[['Holding','Defend']],MCO:[['Playmaker','Balanced']],DC:[['False 9','Attack'],['Advanced Forward','Attack']]}}};
+function rbRole(f,key,n){const g=RBG[f]&&RBG[f].r[key];return g?g[Math.min(n,g.length)-1]:null}
+function gdRole(f,key,n){const g=GD[f]&&GD[f].r[key];return g?g[Math.min(n,g.length)-1]:null}
+const CAPS=[{f:'4-3-2-1',src:'Juego (FC 27 es-mx) · táctica «DRA», código 5wRjovRAD1t6',build:'Balanceado',line:'Elevado',lv:'61–90 (el juego no muestra el número)',r:[['Goalkeeper','Defend'],['Fullback','Defend'],['Defender','Defend'],['Defender','Defend'],['Fullback','Defend'],['Box-to-Box','Ball-Winning'],['Holding','Defend'],['Box-to-Box','Ball-Winning'],['Shadow Striker','Attack'],['Shadow Striker','Attack'],['Advanced Forward','Attack']]},{f:'4-2-1-3',src:'FUTBIN · captura tuya (28 nov 2026)',build:'Balanceado',line:'Equilibrado',lv:50,r:[['Goalkeeper','Defend'],['Fullback','Balanced'],['Defender','Defend'],['Defender','Defend'],['Fullback','Balanced'],['Holding','Defend'],['Holding','Defend'],['Playmaker','Balanced'],['Winger','Balanced'],['Advanced Forward','Attack'],['Winger','Balanced']]}];
+function capMost(arr){const c={};arr.forEach(x=>{const k=x.join('|');c[k]=c[k]||[0,x];c[k][0]++});const t=Object.values(c).sort((a,b)=>b[0]-a[0])[0];return t?t[1]:null}
+function capCard(){const fs=[...new Set(CAPS.map(c=>c.f))];
+  return '<div class="card"><h3 style="color:#ff7ad9">📸 Capturas que alimentan al bot</h3><div class="small">Mándame en el chat una captura de FUTBIN (o del juego) con formación, estilo y roles, y la sumo aquí. Con varias capturas de la misma formación el bot usa el rol que más se repite. Actualmente: '+CAPS.length+' captura'+(CAPS.length>1?'s':'')+' ('+fs.join(', ')+').</div>'+CAPS.map(c=>{const sl=FORM[c.f];return '<div class="pl"><b>'+c.f+'</b> <span class="small">'+c.src+'</span><div class="small">Creación de juego: '+c.build+' · Enfoque defensivo: '+c.line+' · línea '+c.lv+'</div>'+sl.map((q,i)=>'<div class="small"><b>'+q[0]+'</b> '+fpn(q[0],c.r[i])+'</div>').join('')+'</div><div class="chips"><button class="btn ghost" data-ca="'+CAPS.indexOf(c)+'" style="color:#ff3b3b;border-color:#ff3b3b">🔴 Analizar esta captura</button></div></div>'}).join('')+'</div>'}
+function analyzeCap(ix){const c=CAPS[ix],d=PD[c.f],sl=FORM[c.f];MY.f=c.f;MY.bu=c.build;MY.ln=c.line;MY.sel=sl.map(()=>0);MY.cr=sl.map(([pos],k)=>{const l=d[SPK2(pos,d)]||[];return l.find(r=>r[0]===c.r[k][0]&&r[1]===c.r[k][1])||[c.r[k][0],c.r[k][1],0,0]});add(el('<div class="msg">Analizando la táctica de la captura en <b>'+c.f+'</b>…</div>'));analyzeMine(c.f)}
+const SRC=[['pros','👥 Pros'],['com','🌐 Comunidad'],['bot','🤖 Bot'],['gui','📖 Guía (Dexerto)'],['cap','📸 Capturas'],['kee','📰 KeenGamer'],['rb','🥤 Red Bull (pros)'],['u7','🛒 U7Buy']];const SCOL={pros:'#4cc9ff',com:'#ffb347',bot:'#39ff14',gui:'#c77dff',cap:'#ff7ad9',kee:'#fff04a',rb:'#ff8a5b',u7:'#7c8cff'};const cs_=(k,t)=>'<span style="color:'+SCOL[k]+';font-weight:700">'+t+'</span>';
+let CB={f:'4-2-1-3',m:'pred',bs:'',s:{pros:true,com:true,bot:true,gui:false,cap:true,kee:false,rb:false,u7:false}};
+function comboScore(sel,vals){const a=sel.map(k=>vals[k]);return a.reduce((x,y)=>x+y,0)/a.length}
+
+const AUTO=[['gen','🤖 Lo que usan más los pros'],['pos','Posesión (pases cortos)'],['ban','Jugar por las bandas'],['con','Contraataque rápido'],['pre','Presión alta'],['blo','Defender y salir']];
+function autoPick(k){if(STY[k]){const f=styleForm(k);return {f,m:'pred',bs:k,why:'Estilo «'+STY[k].n+'»: '+STY[k].d+' Probé las formaciones con muestra suficiente de pros y esta es la que mejor encaja con roles viables para ese estilo.'}}
+  const us=f=>{const m=(PD[f].u||'').match(/Pros (\d+)%/);return m?+m[1]:0};
+  const solid=Object.keys(PD).filter(f=>FORM[f]&&!PD[f].np&&us(f)>=5);
+  const by=(fn)=>solid.slice().sort((a,b)=>fn(PD[b])-fn(PD[a])||us(b)-us(a))[0];
+  if(k==='gen'){const f=by(d=>+((d.u.match(/Pros (\d+)%/)||[0,0])[1]));return {f,m:'pred',why:'Es la formación que más usan los pros ('+us(f)+'%).'}}
+  if(k==='cen'){return {f:'4-3-1-2',m:'pred',why:'Formación estrecha con mediapunta y dos delanteros: la usa el '+us('4-3-1-2')+'% de los pros y concentra el juego por el centro.'}}
+  if(k==='ban'){return {f:'4-2-1-3',m:'atk',why:'Tres atacantes abiertos con extremos Inside Forward (73% de los pros) y laterales que acompañan. Los pros la usan el '+us('4-2-1-3')+'%.'}}
+  if(k==='con'){const f=by(d=>d.b.Contraataque?d.b.Contraataque[1]:0);return {f,m:'pred',why:'Entre las formaciones con muestra suficiente de pros, es donde más usan Contraataque ('+PD[f].b.Contraataque[1]+'% de los pros).'}}
+  const f=by(d=>-(((d.l.Alto||[0,0])[1])+((d.l.Agresivo||[0,0])[1])));return {f,m:'def',why:'Es de las formaciones con muestra suficiente de pros donde menos usan línea Alta o Agresiva ('+((PD[f].l.Alto||[0,0])[1]+(PD[f].l.Agresivo||[0,0])[1])+'% de los pros).'}}
+
+function showTres(f,mode){
+  const d=PD[f],sl=FORM[f],P=botPlan(f,CB.bs),G=GD[f],CP=CAPS.filter(c=>c.f===f);
+  const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+  const topK=(o,i)=>Object.keys(o).sort((a,b)=>o[b][i]-o[a][i])[0];
+  const srcs=[['pros','Pros'],['com','Comunidad'],['bot','Bot']];if(G)srcs.push(['gui','Guía']);if(KG[f])srcs.push(['kee','KeenGamer']);if(RBG[f])srcs.push(['rb','Red Bull']);if(U7[f])srcs.push(['u7','U7Buy']);if(CP.length)srcs.push(['cap','Capturas']);
+  const cnt={};
+  const rows=sl.map(([pos],i)=>{const key=SPK2(pos,d),l=d[key];if(!l)return '';cnt[key]=(cnt[key]||0)+1;
+    const r={pros:l.slice().sort((a,b)=>b[3]-a[3])[0],com:l.slice().sort((a,b)=>b[2]-a[2])[0],bot:P.out[i]&&P.out[i].pick,gui:gdRole(f,key,cnt[key]),kee:kgRole(f,key,cnt[key]),rb:rbRole(f,key,cnt[key]),u7:u7Role(f,key,cnt[key]),cap:CP.length?capMost(CP.map(c=>c.r[i])):null};
+    const ref=r.pros;
+    return '<div class="pl"><b>'+pos+'</b>'+srcs.map(([k,n])=>'<div class="small" style="margin-top:2px">'+cs_(k,n+': ')+(r[k]?fpn(pos,r[k])+(k!=='pros'&&same(r[k],ref)?' <span style="opacity:.6">(igual que pros)</span>':''):'—')+'</div>').join('')+'</div>'}).join('');
+  const tac=srcs.map(([k,n])=>{const bu=k==='pros'?topK(d.b,1):k==='com'?topK(d.b,0):k==='bot'?P.build:k==='gui'?G.build:k==='kee'?KG[f].build:k==='rb'?(RBG[f].build||'—'):k==='u7'?U7[f].build:capMost(CP.map(c=>[c.build]))[0];
+    const ln=k==='pros'?topK(d.l,1):k==='com'?topK(d.l,0):k==='bot'?P.line:k==='gui'?G.line:k==='kee'?KG[f].line:k==='rb'?(RBG[f].line||'—'):k==='u7'?U7[f].line:capMost(CP.map(c=>[c.line]))[0];
+    return '<div class="small">'+cs_(k,n+': ')+bu+' · '+ln+'</div>'}).join('');
+  const w=el('<div><div class="msg" style="max-width:100%">Las versiones de '+f+' una al lado de otra</div><div class="card"><h3>Táctica (creación · enfoque defensivo)</h3>'+tac+'</div><div class="card"><h3>Roles por fuente</h3>'+rows+'</div><div class="card"><h3>🔀 Combinar fuentes</h3><div class="small">Marca las que quieras mezclar en una sola alineación (por votos).</div><div class="chips" id="tg"></div><div class="chips"><button class="btn" id="tgo">Combinar las marcadas</button><button class="btn ghost" id="tga">Combinar todas</button></div></div><div class="small">O arma con una sola:</div><div class="chips">'+srcs.map(([k,n])=>'<button class="btn ghost" data-v="'+k+'" style="color:'+SCOL[k]+';border-color:'+SCOL[k]+'">Armar con '+n+'</button>').join('')+'</div></div>');
+  const on={};srcs.forEach(([k])=>on[k]=true);
+  const tg=w.querySelector('#tg'),dr=()=>{tg.innerHTML=srcs.map(([k,n])=>'<button class="chip" data-k="'+k+'" style="color:'+SCOL[k]+';border:2px solid '+(on[k]?SCOL[k]:'#27406e')+';background:'+(on[k]?SCOL[k]+'22':'transparent')+'">'+(on[k]?'✓ ':'')+n+'</button>').join('');tg.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(on[k]&&Object.values(on).filter(Boolean).length===1)return;on[k]=!on[k];dr()})};dr();
+  w.querySelector('#tgo').onclick=()=>showCombo(f,srcs.map(x=>x[0]).filter(k=>on[k]),mode);w.querySelector('#tga').onclick=()=>showCombo(f,srcs.map(x=>x[0]),mode);
+  chat.appendChild(w);w.scrollIntoView&&w.scrollIntoView({behavior:'smooth',block:'start'});
+  w.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>showCombo(f,[b.dataset.v],mode))}
+function showBuilder(){
+  const box=el('<div class="card"><h3>Arma tu equipo</h3><div class="lb">1. Formación (elige una)</div><div class="chips" id="cf"></div><div class="lb">2. Con qué datos (puedes elegir varios)</div><div class="chips" id="cs"></div><div class="lb">3. Estilo de la alineación</div><div class="chips" id="cmo"></div><div class="lb">4. Estilo del bot (cuenta si activas 🤖 Bot)</div><div class="chips" id="cbs"></div><div class="small" id="cd"></div><div class="chips"><button class="btn" id="cg">Armar equipo</button><button class="btn ghost" id="c3">Ver las 3 versiones</button><button class="btn ghost" id="cx">🗑 Borrar selección</button></div></div>');
+  add(box);
+  const au=el('<div class="card"><h3>🤖 Que el bot decida</h3><div class="small">Dime cómo quieres jugar y el bot elige la formación, el estilo y los roles, y te explica por qué.</div><div class="chips" id="auc"></div></div>');add(au);
+  {const cc=el(capCard());add(cc);cc.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>analyzeCap(+b.dataset.ca))}au.querySelector('#auc').innerHTML=AUTO.map(([k,l])=>'<button class="chip" data-au="'+k+'">'+l+'</button>').join('');
+  au.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>{const r=autoPick(b.dataset.au);CB.f=r.f;CB.m=r.m;CB.bs=r.bs||'';CB.s={pros:true,com:true,bot:true};add(el('<div class="msg">🤖 Elegí <b>'+r.f+'</b> ('+MODES[r.m][0]+'). '+r.why+' Criterio mío, apoyado en los datos de FUT.GG.</div>'));showCombo(r.f,['bot'],r.m)});
+  const rv=el('<div class="card"><h3>⚔️ Contra mi rival</h3><div class="small">¿Cómo juega tu rival? El bot elige estilo y formación para contrarrestarlo.</div><div class="chips" id="rvc"></div></div>');add(rv);
+  rv.querySelector('#rvc').innerHTML=RIV.map(x=>'<button class="chip" data-rv="'+x[0]+'">'+x[1]+'</button>').join('');
+  rv.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const x=RIV.find(y=>y[0]===b.dataset.rv),f=styleForm(x[2]);CB.f=f;CB.m='pred';CB.bs=x[2];CB.s={pros:true,com:true,bot:true};add(el('<div class="msg">⚔️ Rival: <b>'+x[1].toLowerCase()+'</b>. Te armo <b>'+f+'</b> con estilo <b>'+STY[x[2]].n+'</b>. '+x[3]+' (criterio mío, no dato de FUT.GG)</div>'));showCombo(f,['bot'],'pred')})
+  const cf=box.querySelector('#cf'),cs=box.querySelector('#cs'),cd=box.querySelector('#cd'),cmo=box.querySelector('#cmo'),cbs=box.querySelector('#cbs');
+  const draw=()=>{const allF=Object.keys(PD).filter(f=>FORM[f]),top8=topForms().map(x=>x[0]).concat(['4-4-2','4-2-3-1','4-3-3 Ataque','4-3-2-1']).filter((f,i,a)=>a.indexOf(f)===i&&FORM[f]).slice(0,8),shown=CB.allF?allF:(top8.includes(CB.f)?top8:top8.concat([CB.f]));cf.innerHTML=shown.map(f=>'<button class="chip'+(f===CB.f?' rec':'')+'" data-f="'+f+'">'+(f===CB.f?'✓ ':'')+f+'</button>').join('')+'<button class="chip" id="cfm">'+(CB.allF?'− Menos':'＋ Ver las '+allF.length)+'</button>';cf.querySelector('#cfm').onclick=()=>{CB.allF=!CB.allF;draw()};
+    cs.innerHTML=SRC.map(([k,l])=>'<button class="chip" data-s="'+k+'" style="color:'+SCOL[k]+';border:2px solid '+(CB.s[k]?SCOL[k]:'#27406e')+';background:'+(CB.s[k]?SCOL[k]+'22':'transparent')+'">'+(CB.s[k]?'✓ ':'')+l+'</button>').join('');
+    cmo.innerHTML=Object.keys(MODES).map(k=>'<button class="chip'+(CB.m===k?' rec':'')+'" data-m="'+k+'">'+(CB.m===k?'✓ ':'')+MODES[k][0]+' <span class="small">('+MODES[k][1]+')</span></button>').join('');cmo.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{CB.m=b.dataset.m;draw()});
+    cbs.innerHTML=[['','Fiel a los pros']].concat(Object.keys(STY).map(k=>[k,STY[k].n])).map(([k,l])=>'<button class="chip'+(CB.bs===k?' rec':'')+'" data-b="'+k+'">'+(CB.bs===k?'✓ ':'')+l+'</button>').join('');cbs.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{CB.bs=b.dataset.b;draw()});
+    const on=SRC.filter(([k])=>CB.s[k]).map(x=>x[1]);
+    const gw=(CB.s.cap&&!CAPS.some(c=>c.f===CB.f)?' ⚠ Aún no hay capturas de esta formación (mándame una en el chat). ':'')+(CB.s.rb&&!RBG[CB.f]?' ⚠ Red Bull solo cubre 4-4-1-1 (Tekkz) y 4-3-1-2 (RedLac). ':'')+(CB.s.u7&&!U7[CB.f]?' ⚠ U7Buy solo cubre 4-4-1-1, 4-2-1-3, 4-4-2 y 4-2-3-1. ':'')+(CB.s.kee&&!KG[CB.f]?' ⚠ KeenGamer solo cubre 4-2-1-3, 4-4-1-1, 4-3-1-2, 4-1-2-1-2 y 4-2-3-1. ':'')+(CB.s.gui&&!GD[CB.f]?' ⚠ La guía de Dexerto solo cubre 4-2-1-3, 4-4-1-1, 4-1-2-1-2, 4-2-2-2 y 4-3-3 Ataque; en esta formación se ignora.':'');cd.textContent=gw+(on.length>1?'Combinación por votos de '+on.join(' + ')+': cada fuente vota su mejor rol; si hay empate se turnan entre posiciones.':'Solo '+on[0]+'.');
+    cf.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{CB.f=b.dataset.f;draw()});
+    cs.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;const n=Object.values(CB.s).filter(Boolean).length;if(CB.s[k]&&n===1)return;CB.s[k]=!CB.s[k];draw()})};
+  draw();
+  box.querySelector('#cg').onclick=()=>showCombo(CB.f,Object.keys(CB.s).filter(k=>CB.s[k]),CB.m);box.querySelector('#cx').onclick=()=>{CB.f='4-2-1-3';CB.m='pred';CB.bs='';CB.s={pros:true,com:true,bot:true,gui:false,cap:true};chat.innerHTML='';showBuilder()};box.querySelector('#c3').onclick=()=>showTres(CB.f,CB.m);
+}
+
+let SAVMEM=[];
+function loadSaved(){try{const v=localStorage.getItem('fc27saved');return v?JSON.parse(v):SAVMEM}catch(e){return SAVMEM}}
+function storeSaved(a){SAVMEM=a;try{localStorage.setItem('fc27saved',JSON.stringify(a))}catch(e){}}
+const ASG_L=[['cap','Capitán'],['pen1','Penales (1.º)'],['pen2','Penales (2.º)'],['fk','Tiros libres'],['cl','Córner izquierdo'],['cr','Córner derecho']];
+function asgDefault(sl){const ix=(...ps)=>{for(const p of ps){const i=sl.findIndex(s=>s[0]===p);if(i>=0)return i}return 0};
+  const dfc=sl.map((s,i)=>[s,i]).filter(x=>x[0][0]==='DFC').sort((a,b)=>Math.abs(a[0][1]-50)-Math.abs(b[0][1]-50))[0];
+  const dcs=sl.map((s,i)=>s[0]==='DC'?i:-1).filter(i=>i>=0);
+  return {cap:dfc?dfc[1]:ix('MCD','MC'),pen1:ix('DC','MCO'),pen2:dcs[1]!==undefined?dcs[1]:ix('MCO','EI','MI','MC'),fk:ix('MCO','MCD','MC'),cl:ix('ED','MD','MCO'),cr:ix('EI','MI','MCO')}}
+function markHints(sl){const has=p=>sl.some(s=>s[0]===p),h=[];
+  if(has('MCD'))h.push('Tu pivote (MCD) → marca al mediapunta o organizador rival.');
+  if(has('DFC'))h.push('Tu central más rápido → marca al delantero rival más peligroso.');
+  if(has('LI')||has('LD')||has('CAI')||has('CAD'))h.push('Laterales → sus extremos si el rival ataca por banda; si no, mantén posición.');
+  h.push('Usa el marcaje manual solo con 1 o 2 jugadores: más que eso abre huecos.');return h}
+function renderSaved(){const root=document.getElementById('sav'),a=loadSaved();
+  root.innerHTML='<div class="card"><h3>💾 Mis alineaciones guardadas</h3><div class="small">'+(a.length?'Toca Abrir para verla otra vez.':'Aún no guardas ninguna. Arma una y toca 💾 Guardar.')+'</div></div>'+a.map((x,i)=>'<div class="card"><b>'+x.name.replace(/</g,'&lt;')+'</b><div class="small">'+x.f+' · '+MODES[x.mode][0]+' · '+x.sel.map(k=>({pros:'Pros',com:'Comunidad',bot:'Bot',gui:'Guía',cap:'Capturas',kee:'KeenGamer',rb:'Red Bull'})[k]).join(' + ')+' · '+x.date+'</div><div class="chips"><button class="btn" data-o="'+i+'">Abrir</button><button class="btn ghost" data-c="'+i+'">📋 Copiar</button><button class="btn ghost" data-d="'+i+'">Borrar</button></div></div>').join('');
+  root.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const x=a[+b.dataset.o];showTab('chat');setTab('armar');chat.innerHTML='';CB.bs=x.bs||'';showCombo(x.f,x.sel,x.mode,x.asg,x.ov)});
+  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=a[+b.dataset.c];try{navigator.clipboard.writeText(x.txt);b.textContent='✓ Copiado'}catch(e){b.textContent='No se pudo copiar'}});
+  root.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.d,1);storeSaved(a);renderSaved()})}
+const MODES={pred:['Predeterminado','lo más usado'],atk:['Ataque','más ofensivo'],def:['Defensa','más defensivo']};
+const PREF={
+ atk:(k,n)=>({LAT:[['Wingback','Balanced'],['Fullback','Balanced']],DFC:[['Defender','Defend']],POR:[['Sweeper Keeper','Balanced'],['Goalkeeper','Defend']],MCD:n===1?[['Deep-Lying Playmaker','Build-Up'],['Holding','Defend']]:[['Holding','Defend']],MC:[['Box-to-Box','Balanced'],['Playmaker','Attack']],MCO:[['Shadow Striker','Attack']],BANDA:[['Inside Forward','Attack'],['Winger','Attack'],['Inside Forward','Balanced']],EXT:[['Inside Forward','Attack'],['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]})[k]||[],
+ def:(k,n)=>({LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],POR:[['Goalkeeper','Defend']],MCD:[['Holding','Defend']],MC:[['Holding','Defend'],['Box-to-Box','Balanced']],MCO:[['Playmaker','Balanced']],BANDA:[['Wide Midfielder','Defend'],['Inside Forward','Balanced'],['Winger','Balanced']],EXT:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]})[k]||[]
+};
+function showCombo(f,sel,mode,A,ov,prev){mode=mode||'pred';ov=ov||{};
+  const d=PD[f],sl=FORM[f],P=botPlan(f,CB.bs);
+  const CP=CAPS.filter(c=>c.f===f);if(!RBG[f])sel=sel.filter(k=>k!=='rb');if(!KG[f])sel=sel.filter(k=>k!=='kee');if(!U7[f])sel=sel.filter(k=>k!=='u7');if(!GD[f])sel=sel.filter(k=>k!=='gui');if(!CP.length)sel=sel.filter(k=>k!=='cap');if(!sel.length)sel=['pros'];
+  const names={pros:'Pros',com:'Comunidad',bot:'Bot',gui:'Guía',cap:'Capturas',kee:'KeenGamer',rb:'Red Bull',u7:'U7Buy'};
+  const capB=CP.length?capMost(CP.map(c=>[c.build])):null,capL=CP.length?capMost(CP.map(c=>[c.line])):null;
+  const K=KG[f],RBX=RBG[f],U=U7[f];
+  const pickOpt=(o,botKey,guiKey,capKey,keeKey,rbKey,u7Key)=>{const arr=Object.keys(o).map(k=>{const v={pros:o[k][1],com:o[k][0],bot:k===botKey?100:0,gui:k===guiKey?100:0,cap:capKey&&capKey[0]===k?100:0,kee:k===keeKey?100:0,rb:rbKey&&k===rbKey?100:0,u7:u7Key&&k===u7Key?100:0};return [k,comboScore(sel,v),o[k][1],o[k][0],v]}).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);return arr};
+  const G=GD[f],bu=pickOpt(d.b,P.build,G&&G.build,capB,K&&K.build,RBX&&RBX.build,U&&U.build),ln=pickOpt(d.l,P.line,G&&G.line,capL,K&&K.line,RBX&&RBX.line,U&&U.line);
+  const top=(o,key)=>Object.keys(o).sort((a,b)=>o[b][key]-o[a][key])[0];
+  let lh=ln[0][0]==='Elevado'?65:ln[0][0]==='Equilibrado'?d.lh:ln[0][0]==='Agresivo'?95:25,bu0=bu[0][0],ln0=ln[0][0];
+  if(mode==='atk'){bu0='Pase corto';ln0='Elevado';lh=70}else if(mode==='def'){bu0='Contraataque';ln0='Equilibrado';lh=40}
+  const fp=(pos,r)=>rn({role:EN_ES[r[0]]||r[0],focus:FEN[r[1]]||r[1]},pos).join(' · ');
+  const pins=[],occ={},RL=[],VT={},RT={},RB={};const effR=(list,r)=>Math.round(100*(0.6*r[3]/(Math.max(...list.map(x=>x[3]))||1)+0.4*r[2]/(Math.max(...list.map(x=>x[2]))||1)));
+  const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+  const dots=a=>a.map(k=>'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+SCOL[k]+';margin-right:3px"></span>').join('');
+  const rows=sl.map(([pos,x,y],i)=>{const key=SPK2(pos,d),list=d[key];if(!list){pins.push([pos,x,y,'',"#888"]);RL[i]=pos;return ''}
+    const bp=P.out[i]&&P.out[i].pick;
+    const rr=rbRole(f,key,(occ[key]||0)+1),kr=kgRole(f,key,(occ[key]||0)+1),ur=u7Role(f,key,(occ[key]||0)+1),gr=gdRole(f,key,(occ[key]||0)+1),cr=CP.length?capMost(CP.map(c=>c.r[i])):null;const sc=list.map(r=>{const v={pros:r[3],com:r[2],bot:same(bp,r)?100:0,gui:gr&&same(gr,r)?100:0,kee:kr&&same(kr,r)?100:0,rb:rr&&same(rr,r)?100:0,u7:ur&&same(ur,r)?100:0,cap:CP.length?100*CP.filter(c=>same(c.r[i],r)).length/CP.length:0};return [r,comboScore(sel,v),v]}).sort((a,b)=>b[1]-a[1]||b[0][3]-a[0][3]);
+    occ[key]=(occ[key]||0)+1;let w=sc[0];
+    if(sel.length>1){const pv=list.slice().sort((a,b)=>b[3]-a[3])[0],cv=list.slice().sort((a,b)=>b[2]-a[2])[0];
+      const cand={pros:pv,com:cv,bot:bp,gui:gr,cap:cr,kee:kr,rb:rr,u7:ur},gs=[];
+      sel.forEach(k=>{const r=cand[k];if(!r)return;let g=gs.find(x=>same(x.r,r));if(!g){g={r,n:0,src:[]};gs.push(g)}g.n++;g.src.push(k)});
+      if(gs.length){const mx=Math.max(...gs.map(g=>g.n)),tied=gs.filter(g=>g.n===mx),win=tied[i%tied.length],m=sc.find(x=>same(x[0],win.r));if(m){w=m;VT[i]=[mx,sel.length,tied.length>1]}}}
+    if(mode!=='pred'){for(const pr of PREF[mode](key,occ[key])){const m=sc.find(x=>x[0][0]===pr[0]&&x[0][1]===pr[1]);if(m){w=m;break}}}
+    const base=w;let cus=false;if(ov[i]!=null&&list[ov[i]]){const m=sc.find(x=>x[0]===list[ov[i]]);if(m){w=m;cus=true}}RT[i]=effR(list,w[0]);RB[i]=effR(list,base[0]);
+    const pt=list.slice().sort((a,b)=>b[3]-a[3])[0],ct=list.slice().sort((a,b)=>b[2]-a[2])[0];
+    const ag=cus?[]:sel.filter(k=>same(w[0],k==='pros'?pt:k==='com'?ct:k==='gui'?gr:k==='cap'?cr:k==='kee'?kr:k==='rb'?rr:k==='u7'?ur:bp));
+    const col=cus?RED:ag.length===1?SCOL[ag[0]]:ag.length===0?'#b8b8b8':'#eaf4ff';
+    pins.push([pos,x,y,fp(pos,w[0]).split(' · ')[0],col,ag]);RL[i]=pos+' · '+fp(pos,w[0]);
+    return '<div class="pl" style="border-left:4px solid '+col+';padding-left:8px"><b>'+pos+'</b> <span class="tag" style="color:'+col+';border-color:'+col+'">'+fp(pos,w[0])+'</span> '+dots(ag)+'<span class="small">pros '+w[0][3]+'% · comunidad '+w[0][2]+'%</span>'+(cus?'<div class="small" style="color:'+RED+'"><b>Rol cambiado por ti</b> · calificación '+RT[i]+'% (antes '+RB[i]+'%)</div>':'')+(VT[i]&&!cus?'<div class="small">Votos: '+VT[i][0]+' de '+VT[i][1]+' fuentes'+(VT[i][2]?' · empate, se turnan las fuentes':'')+'</div>':'')+'<details class="dt"><summary>Ver fuentes y más opciones</summary><div class="small">'+cs_('pros','Pros: '+fp(pos,pt))+' · '+cs_('com','Comunidad: '+fp(pos,ct))+' · '+cs_('bot','Bot: '+(bp?fp(pos,bp):'—'))+(G?' · '+cs_('gui','Guía: '+(gr?fp(pos,gr):'—')):'')+(CP.length?' · '+cs_('cap','Capturas: '+(cr?fp(pos,cr):'—')):'')+(K?' · '+cs_('kee','KeenGamer: '+(kr?fp(pos,kr):'—')):'')+(RBX?' · '+cs_('rb','Red Bull: '+(rr?fp(pos,rr):'—')):'')+(U?' · '+cs_('u7','U7Buy: '+(ur?fp(pos,ur):'—')):'')+'</div><div class="small">Más opciones: '+sc.slice(1,3).map(x=>fp(pos,x[0])+' '+Math.round(x[1])+'pt').join(' · ')+'</div></details><div class="small" style="margin-top:4px;color:'+RED+'">🔴 Cambiar rol: <select data-ov="'+i+'" style="border-color:'+RED+'"><option value="">Sin cambio</option>'+list.map((r,j)=>'<option value="'+j+'"'+(cus&&ov[i]==j?' selected':'')+'>'+fp(pos,r)+' (pros '+r[3]+'%)</option>').join('')+'</select></div></div>'}).join('');
+  const ks=Object.keys(RT),nOv=Object.keys(ov).length;const avg=a=>ks.length?a.reduce((x,y)=>x+y,0)/ks.length:0;
+  const bsc=Math.round(100*(d.b[bu0]?d.b[bu0][1]/Math.max(...Object.values(d.b).map(x=>x[1])):0.5)),lsc=Math.round(100*(d.l[ln0]?d.l[ln0][1]/Math.max(...Object.values(d.l).map(x=>x[1])):0.5));
+  const tot=Math.round(0.8*avg(ks.map(k=>RT[k]))+0.1*bsc+0.1*lsc),tot0=Math.round(0.8*avg(ks.map(k=>RB[k]))+0.1*bsc+0.1*lsc);
+  const lab=tot>=90?'Muy respaldada':tot>=75?'Buena':tot>=55?'Arriesgada':'Poco usada: es apuesta';
+  const weak=ks.map(k=>[k,RT[k]]).sort((a,b)=>a[1]-b[1])[0];
+  const ratingCard='<div class="card" style="border-color:'+(nOv?RED:'#35a0ff')+'"><h3 style="color:'+(nOv?RED:'#35a0ff')+'">⭐ Calificación de esta combinación: '+tot+'% · '+lab+'</h3><details class="dt"><summary>¿Cómo se calcula?</summary><div class="small">Qué tan respaldados están los roles por el uso de pros (60%) y comunidad (40%) y por tu creación y enfoque ('+bsc+'% y '+lsc+'%). No es porcentaje de victorias.</div></details>'+(nOv?'<div class="small" style="color:'+RED+';margin-top:4px">Con tus '+nOv+' cambio'+(nOv>1?'s':'')+' en rojo: '+tot+'% (sin ellos: '+tot0+'%).</div>':'')+(weak&&weak[1]<90?'<div class="small" style="margin-top:4px">Lo más flojo: '+(RL[weak[0]]||'')+' ('+weak[1]+'%).</div>':'<div class="small" style="margin-top:4px">Todos los roles tienen buen respaldo.</div>')+'</div>';
+  const fpp=(pos,r)=>fp(pos,r);
+  const dfs=P.out.filter(o=>o&&(o.pick[0]+o.pick[1])!==(o.prosTop[0]+o.prosTop[1]));
+  const diffCard=sel.includes('bot')?'<div class="card"><h3 style="color:'+SCOL.bot+'">🤖 En qué se separa el bot de los pros</h3><div class="small">'+(P.st?'Estilo «'+P.st+'». ':'')+(dfs.length?dfs.length+' de '+P.out.filter(Boolean).length+' posiciones distintas:':'En esta formación el bot coincide con los pros. Prueba otro estilo del bot en «Cambiar opciones».')+'</div>'+dfs.map(o=>'<div class="pl"><b>'+o.pos+'</b> '+cs_('bot',fpp(o.pos,o.pick))+' <span class="small">en vez de '+fpp(o.pos,o.prosTop)+'</span><div class="small">'+o.reason+'</div></div>').join('')+'</div>':'';
+  const planB='<div class="card"><h3>🔁 Plan B en el partido (criterio mío)</h3><div class="small">• <b>Ganando</b>: toca Defensa → línea ~40, contraataque, laterales y pivotes en contención. Cambia a un delantero rápido para salir.</div><div class="small">• <b>Perdiendo</b>: toca Ataque → pase corto, línea ~70, laterales que suben. Entra un extremo fresco; no dejes a los dos laterales subir a la vez.</div><div class="small">• <b>Te hacen contras</b>: baja la línea 10-15 puntos y pon a un pivote en Contención.</div><div class="small">• <b>No te sale el pase</b>: cambia a Equilibrado y juega por las bandas.</div></div>';
+  let pit='<svg viewBox="0 0 100 138" style="width:100%;border-radius:12px;background:#061433"><rect x="2" y="2" width="96" height="131" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".5"/><line x1="2" y1="67.5" x2="98" y2="67.5" stroke="rgba(255,255,255,.35)" stroke-width=".5"/><circle cx="50" cy="67.5" r="10" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".5"/><rect x="25" y="2" width="50" height="19" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".5"/><rect x="25" y="114" width="50" height="19" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".5"/>';
+  pins.forEach(([pos,x,y,nm,col,ag])=>{const cy=y*1.35-2;pit+='<circle cx="'+x+'" cy="'+cy+'" r="5.4" fill="'+col+'" stroke="#fff" stroke-width=".6"/><text x="'+x+'" y="'+(cy+1.2)+'" text-anchor="middle" font-size="3.4" font-weight="800" fill="#031203">'+pos+'</text><text x="'+x+'" y="'+(cy+9.2)+'" text-anchor="middle" font-size="3.3" font-weight="700" fill="#fff" stroke="#000" stroke-width=".6" paint-order="stroke">'+ (()=>{const ws=nm.split(' ');if(nm.length<=10||ws.length<2)return '<tspan x="'+x+'">'+nm+'</tspan>';const h=Math.ceil(ws.length/2);return '<tspan x="'+x+'">'+ws.slice(0,h).join(' ')+'</tspan><tspan x="'+x+'" dy="3.6">'+ws.slice(h).join(' ')+'</tspan>'})()+'</text>'});
+  pit+='</svg>';
+  const leg='<div class="small" style="margin-top:6px">'+cs_('pros','● Pros')+' · '+cs_('com','● Comunidad')+' · '+cs_('bot','● Bot')+(G?' · '+cs_('gui','● Guía'):'')+(CP.length?' · '+cs_('cap','● Capturas'):'')+(K?' · '+cs_('kee','● KeenGamer'):'')+(RBX?' · '+cs_('rb','● Red Bull'):'')+(U?' · '+cs_('u7','● U7Buy'):'')+' · ○ blanco = coinciden varias fuentes (los puntos de colores dicen cuáles)</div>';
+  const AD=Object.assign(asgDefault(sl),(A&&A.idx)||{}),AN=(A&&A.names)||{};
+  const opt=(cur)=>sl.map((q,i)=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+(RL[i]||q[0])+'</option>').join('');
+  const asgCard='<div class="card"><h3>Asignaciones</h3><div class="small">Elegí por posición (sugerencia del bot) y, si quieres, escribe el nombre del jugador.</div>'+ASG_L.map(([k,l])=>'<div class="lb">'+l+'</div><div style="display:flex;gap:6px"><select data-a="'+k+'" style="flex:1.4">'+opt(AD[k])+'</select><input data-n="'+k+'" placeholder="Nombre" value="'+((AN[k]||'').replace(/"/g,'&quot;'))+'" style="flex:1"></div>').join('')+'<div class="lb">Marcajes</div>'+markHints(sl).map(x=>'<div class="small">• '+x+'</div>').join('')+'<div class="small" style="margin-top:6px">Sugerencias por posición (criterio mío): capitán un central para ver todo el campo; penales el delantero con mejor tiro; tiros libres el mediapunta; córners con el pie que cierra hacia dentro, cada lado desde su banda contraria.</div></div>';
+  const lbl=sel.map(k=>names[k]).join(' + ');
+  const html='<div class="msg" style="max-width:100%">Alineación '+f+' · '+MODES[mode][0]+' · '+lbl+(sel.includes('bot')&&P.st?' · Bot: '+P.st:'')+'</div>'+
+  '<div class="card"><h3 style="color:'+(sel.length===1?SCOL[sel[0]]:'#35a0ff')+'">Táctica · '+MODES[mode][0]+' ('+lbl+')</h3>'+(mode==='pred'?'':'<div class="small">Ajuste del bot (criterio mío, no dato de FUT.GG): '+(mode==='atk'?'Pase corto, línea alta ~70, laterales que suben, extremos en Ataque y portero que cubre la espalda.':'Contraataque, línea baja ~40, laterales y pivotes defensivos y portero en Defender.')+' Gris = ningún dato de las fuentes lo eligió, lo puso el modo.</div>')+'<div class="r"><span>Formación</span><b>'+f+'</b></div><div class="r"><span>Estilo de creación de juego</span><b>'+bu0+'</b></div><div class="small">'+cs_('pros','Pros: '+top(d.b,1))+' · '+cs_('com','Comunidad: '+top(d.b,0))+' · '+cs_('bot','Bot: '+P.build)+(G?' · '+cs_('gui','Guía: '+G.build):'')+(CP.length?' · '+cs_('cap','Capturas: '+capB[0]):'')+(K?' · '+cs_('kee','KeenGamer: '+K.build):'')+(RBX&&RBX.build?' · '+cs_('rb','Red Bull: '+RBX.build):'')+(U?' · '+cs_('u7','U7Buy: '+U.build):'')+'</div><div class="r" style="margin-top:8px"><span>Enfoque defensivo</span><b>'+ln0+' · línea '+lh+'</b></div><div class="small">'+cs_('pros','Pros: '+top(d.l,1))+' · '+cs_('com','Comunidad: '+top(d.l,0))+' · '+cs_('bot','Bot: '+P.line)+(G?' · '+cs_('gui','Guía: '+G.line+' ('+G.lv+')'):'')+(CP.length?' · '+cs_('cap','Capturas: '+capL[0]+' ('+CP[0].lv+')'):'')+(K?' · '+cs_('kee','KeenGamer: '+K.line+' ('+K.lv+')'):'')+(RBX&&RBX.line?' · '+cs_('rb','Red Bull: '+RBX.line+' ('+RBX.lv+')'):'')+(U?' · '+cs_('u7','U7Buy: '+U.line+' ('+U.lv+')'):'')+(K&&sel.includes('kee')?'<div class="small" style="margin-top:4px">'+cs_('kee','Código KeenGamer: '+K.code)+' · '+K.tip+'</div>':'')+(U&&sel.includes('u7')?'<div class="small" style="margin-top:4px">'+cs_('u7','Código U7Buy: '+U.code)+' · '+U.tip+'</div>':'')+'</div></div>'+
+  ratingCard+'<div class="card"><h3>Alineación en cancha</h3>'+pit+leg+'</div><div class="card"><h3>Roles por posición</h3>'+rows+'</div>'+diffCard+planB+(d.w?'<div class="card"><div class="small" style="color:#ffb347">⚠ '+d.w+'</div></div>':'')+
+  '<div class="card"><h3>Ojo</h3><div class="small">Combinación = votación: cada fuente marcada vota por su mejor rol en esa posición, gana el más votado y, si hay empate, las fuentes empatadas se turnan por posición para que la alineación sí se mezcle. Es lo más usado, no garantiza ser lo mejor para tus jugadores. Datos de FUT.GG; nombres en español de México según EA (FC 25); no pude confirmar en FC 27: '+UNV+'.</div></div>'+
+  '<div class="chips"><button class="btn" id="cp">Ver todos los porcentajes</button><button class="btn ghost" id="cm">Cambiar opciones</button><button class="btn ghost" id="m1">Predeterminado</button><button class="btn ghost" id="m2">Ataque</button><button class="btn ghost" id="m3">Defensa</button><button class="btn ghost" id="cn">Menú</button>'+(nOv?'<button class="btn ghost" id="rv" style="color:'+RED+';border-color:'+RED+'">🗑 Borrar mis cambios</button>':'')+'</div><div class="chips"><button class="btn" id="sv">💾 Guardar</button><button class="btn ghost" id="cc">📋 Copiar resumen</button></div><div id="svbox"></div>';
+  const bar='<div style="position:sticky;top:0;z-index:5;background:#020a1f;border:1px solid '+(nOv?RED:'#35a0ff')+';border-radius:10px;padding:6px 10px;margin:6px 0;font-weight:700;color:'+(nOv?RED:'#35a0ff')+'">⭐ Calificación: '+tot+'% · '+lab+(nOv?' · '+nOv+' rol'+(nOv>1?'es':'')+' tuyo'+(nOv>1?'s':'')+' (rojo)':'')+'</div>';
+  const w=el('<div>'+html.replace('</div>','</div>'+bar)+'</div>');const sy=window.scrollY,se=document.scrollingElement,st=se?se.scrollTop:0;if(prev&&prev.parentNode){prev.parentNode.replaceChild(w,prev);try{window.scrollTo(0,sy);if(se)se.scrollTop=st}catch(e){}}else if(0){chat.appendChild(w);w.scrollIntoView&&w.scrollIntoView({behavior:'smooth',block:'start'})}else{chat.appendChild(w);w.scrollIntoView&&w.scrollIntoView({behavior:'smooth',block:'start'})}
+  w.querySelectorAll('[data-ov]').forEach(x=>x.onchange=()=>{const n=Object.assign({},ov);if(x.value==='')delete n[x.dataset.ov];else n[x.dataset.ov]=+x.value;showCombo(f,sel,mode,A,n,w)});
+  const rb=w.querySelector('#rv');if(rb)rb.onclick=()=>showCombo(f,sel,mode,A,{},w);
+  w.querySelector('#cp').onclick=()=>{PS.f=f;showTab('pct')};const collect=()=>{const idx={},names={};w.querySelectorAll('[data-a]').forEach(x=>idx[x.dataset.a]=+x.value);w.querySelectorAll('[data-n]').forEach(x=>names[x.dataset.n]=x.value.trim());return {idx,names}};
+  const summary=()=>{const c=collect();return 'FC27 · '+f+' · '+MODES[mode][0]+' · '+lbl+'\nCreación: '+bu0+' · Enfoque: '+ln0+' (línea '+lh+')\n'+sl.map((q,i)=>(RL[i]||q[0])).join('\n')};
+  w.querySelector('#cc').onclick=function(){try{navigator.clipboard.writeText(summary());this.textContent='✓ Copiado'}catch(e){this.textContent='No se pudo copiar'}};
+  w.querySelector('#sv').onclick=()=>{const bx=w.querySelector('#svbox');bx.innerHTML='<div class="card"><div class="lb">Nombre de la alineación</div><div style="display:flex;gap:6px"><input id="svn" placeholder="Ej. Mi 4-2-1-3 de Rivals" style="flex:1"><button class="btn" id="svok">Guardar</button></div></div>';
+    bx.querySelector('#svok').onclick=()=>{const nm=bx.querySelector('#svn').value.trim()||(f+' '+MODES[mode][0]);const a=loadSaved();a.unshift({name:nm,f,sel,mode,bs:CB.bs||'',ov,date:new Date().toLocaleDateString('es-MX'),asg:collect(),txt:summary()});storeSaved(a);bx.innerHTML='<div class="small" style="color:#35a0ff">✓ Guardada en "💾 Guardadas".</div>'}};
+  w.querySelector('#cm').onclick=showBuilder;w.querySelector('#m1').onclick=()=>showCombo(f,sel,'pred',null,ov);w.querySelector('#m2').onclick=()=>showCombo(f,sel,'atk',null,ov);w.querySelector('#m3').onclick=()=>showCombo(f,sel,'def',null,ov);w.querySelector('#cn').onclick=askMode;
+}
+
+function askBest(){showBuilder();return;
+  bot('Elige tu formación. Armo la alineación con el rol, estilo de creación y enfoque defensivo que más usan los pros en esa formación (FUT.GG).');
+  chips(Object.keys(PD).map(f=>['★ '+f,f,true]),f=>showBest(f));
+}
+function bestOf(a){return a.slice().sort((x,y)=>y[1]-x[1]||y[2]-x[2])}
+function showBest(f){
+  const d=PD[f],sl=FORM[f];
+  const bu=bestOf(Object.keys(d.b).map(k=>[k,d.b[k][1],d.b[k][0]])),ln=bestOf(Object.keys(d.l).map(k=>[k,d.l[k][1],d.l[k][0]]));
+  const rowsH=sl.map(([pos])=>{const key=SPK2(pos,d),list=(d[key]||[]).map(r=>[r,r[3],r[2]]).sort((x,y)=>y[1]-x[1]||y[2]-x[2]);
+    if(!list.length)return '<div class="pl"><b>'+pos+'</b> <span class="small">sin datos</span></div>';
+    const fmt=r=>rn({role:EN_ES[r[0]]||r[0],focus:FEN[r[1]]||r[1]},pos).join(' · ');
+    const t=list[0][0],a=list[1]?list[1][0]:null;
+    return '<div class="pl"><b>'+pos+'</b> <span class="tag">'+fmt(t)+'</span><span class="small">'+t[3]+'% de los pros ('+t[0]+' · '+t[1]+')</span>'+(a?'<div class="small">Alternativa: '+fmt(a)+' · '+a[3]+'%</div>':'')+'</div>'}).join('');
+  const html='<div class="msg" style="max-width:100%">Alineación '+f+': lo que usaría el bot y lo más usado por los pros</div><div id="botbox"></div>'+
+   '<div class="card"><h3>👥 Lo más usado por los pros · Táctica</h3><div class="r"><span>Formación</span><b>'+f+'</b></div><div class="r"><span>Estilo de creación de juego</span><b>'+bu[0][0]+'</b></div><div class="small">'+bu[0][1]+'% de los pros · comunidad '+bu[0][2]+'%. Segundo: '+bu[1][0]+' ('+bu[1][1]+'%).</div><div class="r" style="margin-top:8px"><span>Enfoque defensivo</span><b>'+ln[0][0]+'</b></div><div class="small">'+ln[0][1]+'% de los pros ('+RANGE[ln[0][0]]+') · comunidad '+ln[0][2]+'%. Segundo: '+ln[1][0]+' ('+ln[1][1]+'%). Altura de línea más usada: '+d.lh+'.</div></div>'+
+   '<div class="card"><h3>👥 Roles más usados por los pros</h3>'+rowsH+'</div>'+
+   '<div class="card"><h3>Ojo</h3><div class="small">Es lo más usado, no garantiza ser lo mejor para tus jugadores. Si tus centrales son lentos baja la línea; si te hacen contras, usa la alternativa más defensiva. Datos de FUT.GG; nombres en español de México según EA (FC 25); no pude confirmar en FC 27: '+UNV+'.</div></div>'+
+   '<div class="chips"><button class="btn" id="bp">Ver todos los porcentajes</button><button class="btn ghost" id="bo">Otra formación</button><button class="btn ghost" id="bm2">Menú</button></div>';
+  const w=el('<div>'+html+'</div>');chat.appendChild(w);w.scrollIntoView&&w.scrollIntoView({behavior:'smooth',block:'start'});
+  showBot(f,w.querySelector('#botbox'));w.querySelector('#bp').onclick=()=>{PS.f=f;showTab('pct')};w.querySelector('#bo').onclick=askBest;w.querySelector('#bm2').onclick=askMode;
+}
+
+document.querySelectorAll('#tabs .tb').forEach(b=>b.onclick=()=>go(b.dataset.t));
+go('armar');
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js')}catch(e){}
+document.getElementById('app').insertAdjacentHTML('beforeend','<div class="foot"><img src="p-badge.png" alt="">Hecho por <b style="color:#f2b134">Pólvora Games</b></div>');
+</script></body></html><!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FC27 Lineup Bot · Pólvora Games</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#020a1f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 60% at 50% 0,#0b2a6b 0,#020a1f 60%) fixed,#020a1f;color:#eaf4ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:19px;margin:6px 0 2px}.sub{color:#8fb8e8;font-size:13px;margin-bottom:12px}
+.msg{background:#08153a;border:1px solid #17408f;border-radius:14px 14px 14px 4px;padding:12px 14px;margin:10px 0;max-width:94%}
+.me{background:#35a0ff;color:#031203;border-radius:14px 14px 4px 14px;margin-left:auto;font-weight:700;width:fit-content}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.chip{background:#050f2b;color:#eaf4ff;border:1px solid #2f6fd0;border-radius:20px;padding:9px 14px}
+.chip:active{background:#35a0ff;color:#031203}.chip.rec{border-color:#35a0ff}
+.btn{background:#35a0ff;color:#031203;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.ghost{background:transparent;color:#35a0ff;border:1px solid #35a0ff}
+textarea{width:100%;min-height:96px;background:#050f2b;color:#eaf4ff;border:1px solid #2f6fd0;border-radius:10px;padding:10px;font:inherit}
+.small{font-size:12px;color:#8fb8e8}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lb{font-size:11px;color:#8fb8e8;margin:4px 0 2px}input,select{background:#050f2b;color:#eaf4ff;border:1px solid #2f6fd0;border-radius:8px;padding:8px;font-size:14px;width:100%;box-sizing:border-box}.r2{display:flex;gap:8px;align-items:center;margin-bottom:4px}.r2 b{color:#35a0ff;min-width:38px}.pf{border-top:1px solid #17408f;padding:8px 0}.ck{display:block;margin:8px 0;font-size:14px}.ck input{width:auto;margin-right:6px}
+.card{background:#08153a;border:1px solid #17408f;border-radius:14px;padding:12px 14px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:15px;color:#35a0ff}h1{background:linear-gradient(90deg,#8fe0ff,#35a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}.btn{background:#35a0ff;box-shadow:0 0 10px #35a0ff66}.me{background:#35a0ff}
+svg{width:100%;height:auto;display:block;border-radius:14px;touch-action:manipulation}
+.pl{border-top:1px solid #17408f;padding:9px 0}.pl:first-of-type{border-top:0}
+.pl b{color:#35a0ff}.tag{display:inline-block;background:#050f2b;border:1px solid #2f6fd0;border-radius:12px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+.bar{height:6px;border-radius:3px;background:#050f2b;margin:3px 0 9px}.bar i{display:block;height:6px;border-radius:3px;background:#35a0ff}
+.row{display:flex;justify-content:space-between;gap:8px}
+.tag.ed{cursor:pointer}.hl{outline:2px solid #f2b134;border-radius:8px}
+.tabs{display:flex;gap:6px;margin:8px 0;overflow-x:auto;white-space:nowrap;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+details.dt>summary{cursor:pointer;color:#7fa9e0;font-size:12px;margin:4px 0;list-style:none}details.dt>summary::before{content:'▸ '}details.dt[open]>summary::before{content:'▾ '}.tb{flex:0 0 auto;font-size:13px;padding:10px 12px !important;background:#050f2b;color:#eaf4ff;border:1px solid #2f6fd0;border-radius:10px;padding:10px;font-weight:700}.tb.on{background:#35a0ff;color:#031203;border-color:transparent;box-shadow:0 0 12px #35a0ff88}.bar i{background:#35a0ff}
+.btn.ghost{background:transparent;color:#35a0ff;border:1px solid #35a0ff;box-shadow:none}.chip{color:#eaf4ff}.chip.rec{color:#35a0ff}.chip:active,.chip:focus{background:#35a0ff;color:#031203}.small{color:#9ec3ee}b{color:#eaf4ff}.pl b,.card h3{color:#35a0ff}.me b,.btn b{color:#031203}.tag{color:#eaf4ff}.r{display:flex;justify-content:space-between;gap:8px;margin:3px 0}.r b{color:#35a0ff}
+.brand{display:flex;align-items:center;gap:10px;margin:2px 0 6px}.brand img{height:50px;width:auto;border-radius:8px;flex:0 0 auto}.brand h1{margin:0}.by{color:#f2b134;font-size:12px;letter-spacing:.5px;font-weight:700}.foot{margin-top:26px;text-align:center;color:#a98a2e;font-size:12px}.foot img{height:28px;vertical-align:middle;margin-right:6px;border-radius:5px}
+</style></head><body><div id="app">
+<div class="brand"><img src="logo.webp" alt="Pólvora Games"><div><h1>FC27 · Bot de tácticas</h1><div class="by">by PÓLVORA GAMES</div></div></div><div class="sub">Alineaciones con los nombres del menú de FC 27: táctica preestablecida, estilo de creación de juego, enfoque defensivo y roles.</div>
+<div class="tabs" id="tabs"><button class="tb on" data-t="armar">⚽ Armar</button><button class="tb" data-t="top">🏆 Top 5</button><button class="tb" data-t="mis">🔴 Mis roles</button><button class="tb" data-t="pct">📊 Porcentajes</button><button class="tb" data-t="bud">💰 Presupuesto</button><button class="tb" data-t="guia">📖 Guía</button><button class="tb" data-t="sav">💾 Guardadas</button><button class="tb" data-t="adv">🔧 Avanzado</button></div><div id="chat"></div><div id="pct" style="display:none"></div><div id="sav" style="display:none"></div></div>
+<script>
+const B='LI 14 72,DFC 38 77,DFC 62 77,LD 86 72';
+const F0={'4-3-3':'POR 50 91,'+B+',MC 28 56,MCD 50 62,MC 72 56,EI 17 30,DC 50 21,ED 83 30','4-4-2':'POR 50 91,'+B+',MI 14 52,MC 38 56,MC 62 56,MD 86 52,DC 37 24,DC 63 24','4-2-3-1':'POR 50 91,'+B+',MCD 36 62,MCD 64 62,MI 17 40,MCO 50 42,MD 83 40,DC 50 20','4-1-4-1':'POR 50 91,'+B+',MCD 50 65,MI 14 46,MC 38 50,MC 62 50,MD 86 46,DC 50 20','4-3-2-1':'POR 50 91,'+B+',MC 28 58,MC\u200b 50 63,MC 72 58,MCO 34 38,MCO 66 38,DC 50 20','4-1-2-1-2':'POR 50 91,'+B+',MCD 50 65,MC 28 52,MC 72 52,MCO 50 40,DC 38 22,DC 62 22','4-5-1':'POR 50 91,'+B+',MI 12 46,MC 30 55,MCO 50 44,MC 70 55,MD 88 46,DC 50 20','3-5-2':'POR 50 91,DFC 25 76,DFC 50 79,DFC 75 76,CAI 10 50,MC 32 57,MC 68 57,CAD 90 50,MCO 50 42,DC 38 22,DC 62 22','3-4-3':'POR 50 91,DFC 25 76,DFC 50 79,DFC 75 76,MI 12 52,MC 38 57,MC 62 57,MD 88 52,EI 20 27,DC 50 20,ED 80 27','5-3-2':'POR 50 91,CAI 9 64,DFC 30 77,DFC 50 80,DFC 70 77,CAD 91 64,MC 30 53,MC 50 57,MC 70 53,DC 38 24,DC 62 24','5-4-1':'POR 50 91,CAI 9 64,DFC 30 77,DFC 50 80,DFC 70 77,CAD 91 64,MI 14 48,MC 38 53,MC 62 53,MD 86 48,DC 50 20','4-4-1-1':'POR 50 91,'+B+',MI 14 52,MC 38 56,MC 62 56,MD 86 52,MCO 50 36,DC 50 20','4-2-2-2':'POR 50 91,'+B+',MCD 36 62,MCD 64 62,MI 25 43,MD 75 43,DC 38 22,DC 62 22','4-2-1-3':'POR 50 91,'+B+',MCD 36 62,MCD 64 62,MCO 50 42,EI 17 28,DC 50 20,ED 83 28','4-2-4':'POR 50 91,'+B+',MC 36 58,MC 64 58,EI 14 30,DC 38 21,DC 62 21,ED 86 30','4-3-1-2':'POR 50 91,'+B+',MC 28 57,MCD 50 62,MC 72 57,MCO 50 40,DC 38 22,DC 62 22','4-1-3-2':'POR 50 91,'+B+',MCD 50 65,MC 28 50,MCO 50 48,MC 72 50,DC 38 22,DC 62 22','3-4-1-2':'POR 50 91,DFC 25 76,DFC 50 79,DFC 75 76,MI 12 54,MC 38 58,MC 62 58,MD 88 54,MCO 50 40,DC 38 22,DC 62 22','3-4-2-1':'POR 50 91,DFC 25 76,DFC 50 79,DFC 75 76,MI 12 54,MC 38 58,MC 62 58,MD 88 54,MCO 32 36,MCO 68 36,DC 50 20','3-1-4-2':'POR 50 91,DFC 25 76,DFC 50 79,DFC 75 76,MCD 50 66,MI 12 50,MC 38 52,MC 62 52,MD 88 50,DC 38 22,DC 62 22','5-2-3':'POR 50 91,CAI 9 64,DFC 30 77,DFC 50 80,DFC 70 77,CAD 91 64,MC 38 57,MC 62 57,EI 20 27,DC 50 20,ED 80 27'};
+const FORM={};for(const k in F0)FORM[k]=F0[k].split(',').map(s=>{const a=s.split(' ');return[a[0],+a[1],+a[2]]});
+const ex=o=>{const r={};for(const k in o)k.split('/').forEach(p=>r[p]=o[k]);return r};
+
+const APROACH={'Profundo':'1–30 (base 25)','Equilibrado':'31–60 (base 50)','Elevado':'61–90 (base 70)','Agresivo':'91–100 (base 95)'};
+
+const S={
+'Defensiva':{d:'Bloque bajo y seguro: laterales y contención cubren, el delantero retiene el balón. Para proteger resultado o jugar contra rivales superiores.',f:['5-3-2','5-4-1','4-1-4-1','4-2-3-1','4-4-1-1'],
+preset:'Aparcar el autobús',build:'Contraataque',app:'Profundo',line:25,
+r:ex({POR:['Guardameta','Defensivo'],DFC:['Defensa','Defensivo'],'LI/LD':['Lateral','Defensivo'],'CAI/CAD':['Carrilero','Equilibrado'],MCD:['Contención','Defensivo'],MC:['Todocampista','Equilibrado'],'MI/MD':['Centrocampista abierto','Defensivo'],MCO:['Organizador','Equilibrado'],'EI/ED':['Extremo','Equilibrado'],DC:['Punta de referencia','Equilibrado']}),
+k:ex({POR:'No salgas por balones largos; pase seguro a los centrales.',DFC:'Cierra el centro y mantén la línea baja.','LI/LD':'No subas. Cierra la banda y ayuda al central.','CAI/CAD':'Baja a defender de 5; sube solo con espacio claro.',MCD:'Escudo de la defensa: tapa pases al mediapunta rival.',MC:'Cubre zonas y da el primer pase corto.','MI/MD':'Baja a la línea de medios y cierra la banda.',MCO:'Une líneas y ayuda a recuperar.',DC:'Retén el balón y fija a los centrales rivales.','EI/ED':'Repliega a la banda y sal en la contra.'}),
+m:[['Delantero centro rival',['DFC']],['Mediapunta rival',['MCD','MC']],['Extremo derecho rival',['LI','CAI']],['Extremo izquierdo rival',['LD','CAD']]]},
+'Conservadora':{d:'Pocas sorpresas: doble filtro delante de la defensa, laterales que no suben a la vez y salida paciente.',f:['4-4-2','4-2-3-1','4-4-1-1','4-1-4-1','4-2-2-2'],
+preset:'Estándar',build:'Pase corto',app:'Equilibrado',line:50,
+r:ex({POR:['Guardameta','Equilibrado'],DFC:['Defensa','Equilibrado'],'LI/LD':['Lateral','Defensivo'],'CAI/CAD':['Carrilero','Equilibrado'],MCD:['Contención','Defensivo'],MC:['Todocampista','Equilibrado'],'MI/MD':['Centrocampista abierto','Equilibrado'],MCO:['Organizador','Equilibrado'],'EI/ED':['Extremo','Equilibrado'],DC:['Punta de referencia','Equilibrado']}),
+k:ex({POR:'Saque corto a los centrales.',DFC:'Mantén la línea, sin salirte de posición.','LI/LD':'Solo sube uno; el otro se queda de central.','CAI/CAD':'Sube solo si el otro lado se queda.',MCD:'Filtro: recibe, gira y pasa simple.',MC:'Cubre el centro en ataque y defensa.','MI/MD':'Cierra banda; centra solo con espacio.',MCO:'Enlace con el delantero.',DC:'Baja a asociarte y gira.','EI/ED':'Apoya al lateral y cierra la banda.'}),
+m:[['Delantero centro rival',['DFC']],['Mediapunta rival',['MCD']]]},
+'Ataque por laterales':{d:'Carrileros agresivos que suben y centran; la contención se queda para cubrir el espacio que dejan.',f:['3-4-3','3-5-2','3-4-1-2','5-2-3','4-3-3','4-2-1-3'],
+preset:'Juego por bandas',build:'Balanceado',app:'Equilibrado',line:55,
+r:ex({POR:['Guardameta','Equilibrado'],DFC:['Defensa','Defensivo'],'LI/LD/CAI/CAD':['Carrilero ofensivo','Ofensivo'],MCD:['Contención','Defensivo'],MC:['Todocampista','Equilibrado'],'MI/MD':['Extremo interior','Equilibrado'],MCO:['Organizador','Movimiento libre'],'EI/ED':['Extremo interior','Ofensivo'],DC:['Punta de referencia','Ofensivo']}),
+k:ex({POR:'Saque rápido a los laterales libres.',DFC:'Cubre el hueco que dejan los laterales.','LI/LD/CAI/CAD':'Sube por toda la banda y centra al segundo palo.',MCD:'Cobertura: quédate detrás del balón y tapa a los laterales.',MC:'Llega al área al rechace del centro.','MI/MD':'Entra por dentro y deja la banda al lateral.',MCO:'Ocupa el centro del área.','EI/ED':'Diagonal al área y deja la banda al lateral.',DC:'Ataca el primer palo y remata los centros.'}),
+m:[['Delantero centro rival',['DFC']],['Contra rival (espalda de laterales)',['MCD']]]},
+'Ataque fuerte':{d:'Todo arriba: línea alta, extremos y delanteros llegando al área. Más riesgo a la contra.',f:['4-2-4','3-4-3','4-3-3','4-2-1-3','5-2-3','4-1-3-2'],
+preset:'Presión alta',build:'Balanceado',app:'Elevado',line:65,
+r:ex({POR:['Guardameta líbero','Equilibrado'],DFC:['Defensa','Equilibrado'],'LI/LD/CAI/CAD':['Carrilero ofensivo','Equilibrado'],MCD:['Pivote organizador','Defensivo'],MC:['Organizador','Ofensivo'],'MI/MD':['Extremo','Ofensivo'],MCO:['Segundo punta','Ofensivo'],'EI/ED':['Extremo interior','Ofensivo'],DC:['Delantero móvil','Ofensivo']}),
+k:ex({POR:'Sal a cortar balones largos: tu línea está alta.',DFC:'Línea alta y juntos; sal al balón que gira.','LI/LD/CAI/CAD':'Sube hasta la línea de medios, centra o combina.',MCD:'Cierra el centro tras pérdida y reparte juego.',MC:'Llega al área desde atrás.','MI/MD':'Ataca el espacio a la espalda del lateral.',MCO:'Entra tarde al área tras el delantero.','EI/ED':'Desmárcate a la espalda del lateral rival.',DC:'Rompe a la espalda y se asocia con los extremos.'}),
+m:[['Delantero rápido rival',['DFC']],['Pivote rival',['MC','MCO']]]},
+'Contraataque':{d:'Te replegas y sales rápido: extremos y cazagoles listos para correr al espacio.',f:['4-4-2','4-2-3-1','5-3-2','4-3-3','3-5-2','4-2-2-2'],
+preset:'Contraataque',build:'Contraataque',app:'Profundo',line:30,
+r:ex({POR:['Guardameta','Equilibrado'],DFC:['Defensa','Defensivo'],'LI/LD':['Lateral','Defensivo'],'CAI/CAD':['Carrilero','Equilibrado'],MCD:['Contención','Defensivo'],MC:['Todocampista','Equilibrado'],'MI/MD':['Extremo','Ofensivo'],MCO:['Organizador','Movimiento libre'],'EI/ED':['Extremo','Ofensivo'],DC:['Cazagoles','Ofensivo']}),
+k:ex({POR:'Saque rápido al pie o al espacio tras recuperar.',DFC:'Defiende bajo; al recuperar, pase largo a los delanteros.','LI/LD':'No subas, cierra banda.','CAI/CAD':'Defiende de 5; sube solo en la contra.',MCD:'Recupera y da el primer pase vertical.',MC:'Acompaña la contra a 20 metros del delantero.','MI/MD':'Sal por banda tras recuperar.',MCO:'Conduce la contra por el centro.','EI/ED':'Quédate adelantado y corre al espacio.',DC:'Espera en la línea defensiva rival y corre a su espalda.'}),
+m:[['Mediapunta rival',['MCD']],['Extremo rival más peligroso',['LI','CAI']]]},
+'Posesión':{d:'Salida con balón desde atrás, pivote que reparte, medios que ofrecen líneas de pase y falso 9 que cae a asociarse.',f:['4-3-3','4-1-2-1-2','4-3-2-1','3-4-2-1','4-2-3-1','4-3-1-2'],
+preset:'Posesión',build:'Pase corto',app:'Equilibrado',line:55,
+r:ex({POR:['Guardameta líbero','Equilibrado'],DFC:['Defensa con toque','Creativo'],'LI/LD':['Lateral invertido','Equilibrado'],'CAI/CAD':['Carrilero','Equilibrado'],MCD:['Pivote organizador','Creativo'],MC:['Organizador','Movimiento libre'],MCO:['Organizador','Equilibrado'],'MI/MD':['Extremo interior','Equilibrado'],'EI/ED':['Extremo interior','Equilibrado'],DC:['Falso 9','Creativo']}),
+k:ex({POR:'Juega de líbero, ofrece pase atrás.',DFC:'Salida con balón, abre ángulos de pase.','LI/LD':'Entra al centro como medio extra.','CAI/CAD':'Ancho y profundidad alternados.',MCD:'Pivote: siempre ofrece línea de pase.',MC:'Pide el balón al pie y mueve rápido.','MI/MD':'Entra a recibir entre líneas.',MCO:'Recibe entre líneas, gira y asiste.','EI/ED':'Mantén el ancho y recibe en banda.',DC:'Cae a asociarte y abre espacio a los extremos.'}),
+m:[['Pivote rival',['MCO','DC']],['Delantero rápido rival',['DFC']]]},
+'Presión alta':{d:'Presionas desde el delantero, línea adelantada y todos juntos para recuperar cerca del área rival.',f:['4-3-3','4-4-2','4-2-3-1','3-4-1-2','4-2-2-2','4-2-1-3'],
+preset:'Presión alta',build:'Balanceado',app:'Elevado',line:68,
+r:ex({POR:['Guardameta líbero','Equilibrado'],DFC:['Marcador','Equilibrado'],'LI/LD/CAI/CAD':['Lateral','Equilibrado'],MCD:['Contención','Movimiento libre'],MC:['Todocampista','Equilibrado'],'MI/MD':['Extremo','Equilibrado'],MCO:['Segundo punta','Ofensivo'],'EI/ED':['Extremo','Equilibrado'],DC:['Delantero móvil','Ofensivo']}),
+k:ex({POR:'Sal a cortar: la línea está alta.',DFC:'Sube a presionar al delantero que recibe y anticipa.','LI/LD/CAI/CAD':'Presiona al extremo rival en cuanto reciba.',MCD:'Cierra líneas de pase y sube a presionar.',MC:'Primer presionante al interior rival.','MI/MD':'Presiona al lateral rival.',MCO:'Marca la salida del pivote rival.','EI/ED':'Cierra el pase al lateral rival.',DC:'Presiona a los centrales y al portero.'}),
+m:[['Pivote rival',['MCO','MC']],['Central con balón rival',['DC']]]},
+'Por el centro':{d:'Mucha gente en el carril central: organizador entre líneas y dos delanteros que se asocian.',f:['4-3-1-2','4-1-2-1-2','3-4-1-2','4-3-2-1','4-2-2-2'],
+preset:'Estándar',build:'Balanceado',app:'Equilibrado',line:55,
+r:ex({POR:['Guardameta','Equilibrado'],DFC:['Defensa','Equilibrado'],'LI/LD/CAI/CAD':['Lateral','Defensivo'],MCD:['Contención','Defensivo'],MC:['Interior','Equilibrado'],MCO:['Organizador','Movimiento libre'],'MI/MD':['Extremo interior','Equilibrado'],'EI/ED':['Extremo interior','Equilibrado'],DC:['Delantero móvil','Completo']}),
+k:ex({POR:'Pase al pivote o al mediapunta.',DFC:'Sal con balón al medio.','LI/LD/CAI/CAD':'Quédate cubriendo: el ataque va por el centro.',MCD:'Pase vertical al mediapunta.',MC:'Llega al área y combina con los delanteros.','MI/MD':'Interior: ocupa el carril central.',MCO:'Recibe entre líneas y pasa filtrado.','EI/ED':'Entra por dentro a combinar.',DC:'Asóciate con tu pareja: pared y desmarque.'}),
+m:[['Mediapunta rival',['MCD']],['Delantero centro rival',['DFC']]]}};
+const FB={EI:['ED','MI','MD'],ED:['EI','MD','MI'],CAI:['CAD','LI','LD'],CAD:['CAI','LD','LI'],LI:['LD','CAI'],LD:['LI','CAD'],MI:['MD','MC'],MD:['MI','MC'],MCO:['MC','MCD'],MCD:['MC'],MC:['MCD','MCO']};
+
+const LAT={'Guardameta':'Portero','Guardameta líbero':'Portero líbero','Guardameta con pies':'Portero con pies','Defensa':'Defensa','Defensa con toque':'Defensa líbera','Marcador':'Central','Central abierto':'Central abierto','Lateral':'Carrilero','Lateral invertido':'Falsa defensa','Carrilero':'Lateral','Carrilero ofensivo':'Lateral ofensivo','Carrilero invertido':'Lateral invertido','Todocampista':'Todoterreno','Contención':'Contención','Centrocampista':'Mediocentro','Pivote organizador':'Mediocampista creador','Pivote con llegada':'Pivote con llegada','Medio abierto':'Medio abierto','Organizador':'Creador','Interior':'Medio extremo','Segundo punta':'Delantero sombra','Mediapunta clásico':'Diez clásico','Extremo':'Extremo','Centrocampista abierto':'Mediocampista lateral','Organizador abierto':'Creador lateral','Extremo interior':'Interior adelantado','Delantero móvil':'Delantero avanzado','Punta de referencia':'Delantero de referencia','Cazagoles':'Cazagoles','Falso 9':'Falso 9'};
+const LATF={'Defensivo':'Defender','Ofensivo':'Atacar','Creativo':'Creación','Movimiento libre':'Deambular','Abierto':'Abierto','Equilibrado':'Equilibrado','Completo':'Completo','Recuperación':'Recuperar balón','Versátil':'Versátil','Apoyo':'Apoyo','Agresivo':'Agresivo'};
+const UNV='Portero con pies, Central abierto, Lateral invertido, Pivote con llegada, Medio abierto, Diez clásico y los focos Recuperación, Versátil, Apoyo y Agresivo';
+let LANG='lat';
+function rn(p,pos){
+  if(LANG!=='lat')return [OV['r|'+p.role]||p.role,OV['f|'+p.focus]||p.focus];
+  let r=LAT[p.role]||p.role,f=LATF[p.focus]||p.focus;
+  return [OV['r|'+r]||r,OV['f|'+f]||f];
+}
+
+function baseName(p,pos,i){
+  const o=OV;OV={};const v=rn(p,pos)[i];OV=o;return v;
+}
+let OV={};try{OV=JSON.parse(localStorage.getItem('fc27names')||'{}')}catch(e){}
+const saveOV=()=>{try{localStorage.setItem('fc27names',JSON.stringify(OV))}catch(e){}};
+const pick=(o,p,d)=>{for(const q of [p,...(FB[p]||[])])if(o[q]!==undefined)return o[q];return d};
+const parseF=str=>str.split(',').map(x=>{const a=x.split(' ');return[a[0],+a[1],+a[2]]});
+FORM['4-3-3 Ataque']=parseF('POR 50 91,'+B+',MC 30 56,MCO 50 44,MC 70 56,EI 17 30,DC 50 21,ED 83 30');
+const TF={'Guardameta':'Portero tradicional: quédate en tu línea y para tiros.','Guardameta líbero':'Ofrece pase atrás y sal a recoger balones largos.','Defensa':'Central simple: marca, corta y mantén la línea; no te adelantes.','Lateral':'Cierra la banda y sube con cuidado; ofrece pase.','Contención':'Escudo de la defensa: cubre las contras y reparte simple.','Pivote organizador':'Inicia el juego desde atrás y reparte.','Todocampista':'Cubre el centro en ataque y defensa.','Organizador':'Creador: recibe entre líneas y reparte.','Segundo punta':'Llega al área y ocupa los espacios tras el delantero.','Extremo interior':'Diagonales hacia dentro; deja la banda al lateral.','Delantero móvil':'Ataca la espalda de la defensa y remata.','Falso 9':'Baja a asociarte y abre espacio a los extremos.','Carrilero ofensivo':'Sube por toda la banda y centra.','Centrocampista abierto':'Baja a la línea de medios y cierra la banda.'};
+const taskFor=(r,f)=>(f==='Recuperación'&&r==='Todocampista')?'Recupera balones y presiona al mediocentro rival.':(TF[r]||'Cumple tu zona.');
+const MK=[['Delantero centro rival',['DFC']],['Mediapunta rival',['MCD','MC']]];
+const G=['Guardameta','Defensivo'],D=['Defensa','Defensivo'],LD_=['Lateral','Defensivo'],LE=['Lateral','Equilibrado'],CON=['Contención','Defensivo'],TC=['Todocampista','Equilibrado'],REC=['Todocampista','Recuperación'],SP=['Segundo punta','Ofensivo'],EX=['Extremo interior','Equilibrado'],DM=['Delantero móvil','Ofensivo'];
+const P={
+'4-3-1-2 · 44% de pros':{form:'4-3-1-2',build:'Balanceado',app:'Equilibrado',line:60,d:'La más usada por pros: triángulo de medios con un contención y dos delanteros que atacan.',note:'Es la formación que usa 1 de cada 3 pros en FUT.GG.',r:ex({POR:G,DFC:D,'LI/LD':LE,MCD:CON,MC:REC,MCO:['Segundo punta','Ofensivo'],DC:DM})},
+'4-2-1-3 · 16% de pros':{form:'4-2-1-3',build:'Balanceado',app:'Equilibrado',line:61,d:'Doble pivote, enganche y tres arriba con extremos que entran por dentro.',note:'Pros dividen el enfoque entre Equilibrado (49%) y Alto (47%); la línea promedio es 61.',r:ex({POR:G,DFC:D,'LI/LD':LD_,MCD:['Pivote organizador','Creativo'],MCO:['Organizador','Equilibrado'],'EI/ED':EX,DC:DM})},
+'4-1-2-1-2 estrecho · 11% de pros':{form:'4-1-2-1-2',build:'Contraataque',app:'Equilibrado',line:60,d:'Rombo estrecho: un contención, dos medios que recuperan, un enganche y dos puntas.',note:'Es la formación de pros que más usa Contraataque como estilo de creación (40%).',r:ex({POR:G,DFC:D,'LI/LD':LD_,MCD:CON,MC:REC,MCO:SP,DC:DM})},
+'4-4-2 · 4% de pros':{form:'4-4-2',build:'Balanceado',app:'Elevado',line:61,d:'Dos líneas de cuatro, medios de banda que entran y dos delanteros avanzados.',note:'Los pros usan aquí enfoque Alto (48%) en vez de Equilibrado.',r:ex({POR:G,DFC:D,'LI/LD':LD_,MC:TC,'MI/MD':EX,DC:DM})},
+'4-4-1-1 · 5% de pros':{form:'4-4-1-1',build:'Balanceado',app:'Equilibrado',line:60,d:'Compacta, con segundo punta detrás del delantero.',note:'Pase corto es la segunda opción de pros (23%) en esta formación.',r:ex({POR:G,DFC:D,'LI/LD':LD_,MC:TC,'MI/MD':EX,MCO:SP,DC:DM})},
+'4-3-3 con pivote · 6% de pros':{form:'4-3-3',build:'Balanceado',app:'Equilibrado',line:60,d:'Un pivote contención, dos medios, extremos interiores y falso 9.',note:'En esta formación los pros usan Falso 9 con enfoque Ataque (41%).',r:ex({POR:['Guardameta líbero','Equilibrado'],DFC:D,LI:LD_,LD:LE,MCD:CON,MC:TC,'EI/ED':EX,DC:['Falso 9','Ofensivo']})},
+'4-2-3-1 abierta · 3% de pros':{form:'4-2-3-1',build:'Balanceado',app:'Equilibrado',line:60,d:'Doble pivote defensivo, tres medios arriba y un delantero solo.',note:'Doble pivote con Contención/Defensivo (38%).',r:ex({POR:G,DFC:D,'LI/LD':LD_,MCD:CON,'MI/MD':EX,MCO:SP,DC:DM})},
+'4-3-3 ataque · 2% de pros':{form:'4-3-3 Ataque',build:'Pase corto',app:'Elevado',line:70,d:'Presión alta con enganche entre los dos medios y tres delanteros.',note:'Los pros suben la línea a 70 (la comunidad usa 50).',r:ex({POR:G,DFC:D,'LI/LD':LD_,MC:TC,MCO:SP,'EI/ED':EX,DC:DM})},
+'4-2-4 para remontar':{form:'4-2-4',build:'Contraataque',app:'Agresivo',line:100,d:'Solo cuando vas perdiendo y queda poco tiempo: todo al ataque.',note:'Línea 100 solo si el marcador y el tiempo lo justifican (The Spike).',r:ex({POR:G,DFC:D,'LI/LD':['Carrilero ofensivo','Ofensivo'],MC:['Organizador','Ofensivo'],'EI/ED':EX,DC:DM})},
+'4-2-3-1 para cuidar ventaja':{form:'4-2-3-1',build:'Pase corto',app:'Equilibrado',line:50,d:'Conservadora: dos contención, extremos que defienden y falso 9 que retiene el balón.',note:'Plan de The Spike para proteger ventaja; no da altura de línea, 50 es sugerida.',r:ex({POR:G,DFC:D,'LI/LD':LD_,MCD:CON,'MI/MD':['Centrocampista abierto','Defensivo'],MCO:['Organizador','Creativo'],DC:['Falso 9','Creativo']})}
+};
+Object.values(P).forEach(t=>{t.f=[t.form];t.preset='Personalizada';t.m=MK;t.k={};Object.keys(t.r).forEach(pos=>{t.k[pos]=taskFor(t.r[pos][0],t.r[pos][1])});t.pro=true});
+const SS=Object.assign({},S,P);
+const GUIA=[
+['Portero','Portero · Defender','45–86% de los pros según la formación (4-3-3 ataque 86%, 4-4-2 68%, 4-3-1-2 52%).','Portero líbero · Equilibrado: 41% en 4-3-3 con pivote.'],
+['Defensas centrales','Defensa · Defender','94–100% de los pros en todas las formaciones.','Casi nadie usa roles creativos atrás.'],
+['Laterales','Carrilero · Defender','42–86% según formación (4-3-3 ataque 86%, 4-4-2 64%, 4-2-1-3 53%).','Carrilero · Equilibrado en 4-3-1-2 (56%) y 4-2-3-1 (75%).'],
+['Mediocentro defensivo','Contención · Defender','59–76% de los pros (4-3-1-2 76%, 4-1-2-1-2 66%, 4-3-3 con pivote 59%).','En doble pivote 4-2-1-3: Mediocampista creador · Creación (57%).'],
+['Mediocentros','Todoterreno · Equilibrado','43–57% (4-4-1-1 57%, 4-4-2 55%).','Todoterreno · Recuperación: 55% en 4-3-1-2 y 45% en 4-1-2-1-2.'],
+['Mediocentro ofensivo','Delantero sombra · Atacar','50–71% (4-3-1-2 71%, 4-1-2-1-2 70%, 4-3-3 ataque 71%).','Creador · Equilibrado: 48% en 4-2-1-3.'],
+['Bandas y extremos','Interior adelantado · Equilibrado','62–86% de los pros (4-3-3 ataque 86%, 4-2-1-3 73%).','Es el rol dominante en todos los extremos y medios de banda.'],
+['Delanteros','Delantero avanzado · Atacar','43–82% (4-4-2 82%, 4-2-3-1 abierta 81%, 4-4-1-1 79%, 4-2-1-3 66%).','Falso 9 · Atacar: 41% en 4-3-3 con pivote.']];
+
+
+const GROUP=p=>p==='POR'?'POR':['LI','LD','DFC','CAI','CAD'].includes(p)?'DEF':['MC','MCD','MCO','MI','MD'].includes(p)?'MED':'DEL';
+const COL={POR:'#f2b134',DEF:'#3b8bea',MED:'#35a0ff',DEL:'#ef5b5b'};
+const chat=document.getElementById('chat');let state={s:null,f:null};
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const add=(n)=>{chat.appendChild(n);n.scrollIntoView({behavior:'smooth',block:'start'})};
+const bot=(t)=>add(el('<div class="msg">'+t+'</div>'));
+const me=(t)=>add(el('<div class="msg me">'+t+'</div>'));
+const chips=(arr,cb)=>{const w=el('<div class="chips"></div>');arr.forEach(([label,val,rec])=>{const b=el('<button class="chip '+(rec?'rec':'')+'">'+label+'</button>');b.onclick=()=>{w.querySelectorAll('button').forEach(x=>x.disabled=true);me(label.replace('★ ',''));cb(val)};w.appendChild(b)});add(w)};
+
+function askPro(){bot('Estas son las formaciones que más usan los pros en FC 27, con su táctica y sus roles. El porcentaje es la parte de pros que la usa.');chips(Object.keys(P).map(k=>[k,k]),k=>{state.s=k;state.f=P[k].form;bot('<b>'+k+'</b>: '+P[k].d);askPlayers()})}
+function showGuide(){
+  const w=el('<div><div class="msg" style="max-width:100%">Esto es lo que más usan los pros en cada posición (FUT.GG, FC 27):</div>'+GUIA.map(g=>'<div class="card"><h3>'+g[0]+'</h3><span class="tag">'+g[1]+'</span><div class="small" style="margin-top:6px">'+g[2]+'</div><div class="small">'+g[3]+'</div></div>').join('')+'<div class="chips"><button class="btn" id="g1">Plantilla de pro</button><button class="btn ghost" id="g2">Por estilo</button></div></div>');
+  chat.appendChild(w);
+  w.querySelector('#g1').onclick=()=>{me('Plantilla de pro');askPro()};
+  w.querySelector('#g2').onclick=()=>{me('Por estilo');askStyle()};
+}
+function askStyle(){bot('¿Qué estilo de juego quieres?');chips(Object.keys(S).map(k=>[k,k]),k=>{state.s=k;const s=S[k];bot('<b>'+k+'</b>: '+s.d);askForm()})}
+function askForm(){const st=SS[state.s];bot('¿Con qué formación? Las ★ son las recomendadas, pero puedes usar cualquiera.');const rest=Object.keys(FORM).filter(f=>!st.f.includes(f));chips([...st.f.map(f=>['★ '+f,f,true]),...rest.map(f=>[f,f])],f=>{state.f=f;askPlayers()})}
+function askPlayers(){
+  const n=el('<div class="msg">Si quieres, pega tus jugadores (uno por línea): <b>posición nombre media</b>, por ejemplo <i>DC Mbappé 91</i>. La posición es opcional.<br><textarea id="pl" placeholder="POR Courtois 89&#10;DFC Van Dijk 90&#10;DC Haaland 91"></textarea><div class="chips"><button class="btn" id="go">Generar</button><button class="btn ghost" id="skip">Sin nombres</button></div></div>');add(n);
+  const lock=()=>n.querySelectorAll('button').forEach(b=>b.disabled=true);
+  n.querySelector('#go').onclick=()=>{lock();generate(n.querySelector('#pl').value)};
+  n.querySelector('#skip').onclick=()=>{lock();generate('')};
+}
+const POS=['POR','LI','LD','DFC','CAI','CAD','MC','MCD','MCO','MI','MD','EI','ED','DC'];
+function parse(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const a=l.split(/\s+/);let pos=null,ovr='';if(POS.includes(a[0].toUpperCase()))pos=a.shift().toUpperCase();if(a.length>1&&/^\d{2,3}$/.test(a[a.length-1]))ovr=a.pop();return{pos,name:a.join(' '),ovr}})}
+function generate(txt){
+  const sy=SS[state.s],sl=FORM[state.f],ls=parse(txt),used=new Set();
+  const pl=sl.map(([pos])=>{const k=ls.findIndex((p,i)=>!used.has(i)&&p.pos===pos);if(k>=0){used.add(k);return {...ls[k]}}return null});
+  pl.forEach((p,i)=>{if(p)return;const k=ls.findIndex((q,j)=>!used.has(j)&&!q.pos);if(k>=0){used.add(k);pl[i]={...ls[k]}}else pl[i]={name:'',ovr:''}});
+  const back3=sl.filter(([p])=>p==='DFC').length===3;
+  pl.forEach((p,i)=>{const [pos,x]=sl[i];let r=pick(sy.r,pos,['','']);
+    if(back3&&pos==='DFC'&&(x<35||x>65))r=['Central abierto','Defensivo'];
+    p.role=r[0];p.focus=r[1];p.task=pick(sy.k,pos,'Cumple tu zona y apoya al equipo.')});
+  const idx=(ps)=>sl.map(([p],i)=>[p,i]).filter(([p])=>ps.includes(p)).map(([,i])=>i);
+  const best=(ps,ex=[])=>{const c=idx(ps).filter(i=>!ex.includes(i));return c.length?c.sort((a,b)=>(+pl[b].ovr||0)-(+pl[a].ovr||0))[0]:null};
+  const c1=best(['EI','MI','LI','CAI','MC']);
+  const A={'Capitán':best(['MCD','MC','DFC']),'Penales':best(['DC','MCO','EI','ED']),'Tiros libres':best(['MCO','MC','MI','MD','DC']),'Córner izquierdo':c1,'Córner derecho':best(['ED','MD','LD','CAD','MC'],[c1])};
+  const marks=sy.m.map(([r,ps])=>({rival:r,by:best(ps)})).filter(m=>m.by!==null);
+  render(pl,A,marks);
+}
+const nm=(p,i,sl)=>p.name?p.name+' ('+sl[i][0]+')':sl[i][0]+' #'+(i+1);
+function pitch(pl,sl){
+  let s='<svg viewBox="0 0 100 135" id="pitch"><defs><pattern id="g" width="100" height="13.5" patternUnits="userSpaceOnUse"><rect width="100" height="6.75" fill="#0a2a5e"/><rect y="6.75" width="100" height="6.75" fill="#0d2f6e"/></pattern></defs><rect width="100" height="135" fill="url(#g)"/><g fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"><rect x="2" y="2" width="96" height="131"/><line x1="2" y1="67.5" x2="98" y2="67.5"/><circle cx="50" cy="67.5" r="10"/><rect x="25" y="2" width="50" height="19"/><rect x="25" y="114" width="50" height="19"/></g>';
+  sl.forEach(([pos,x,y],i)=>{const p=pl[i],cy=y*1.35-2;
+    s+='<g class="pp" data-i="'+i+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+cy+'" r="5.6" fill="'+COL[GROUP(pos)]+'" stroke="#fff" stroke-width=".7"/><text x="'+x+'" y="'+(cy+1.2)+'" text-anchor="middle" font-size="3.6" font-weight="800" fill="#031203">'+(p.ovr||pos)+'</text><text x="'+x+'" y="'+(cy+9)+'" text-anchor="middle" font-size="3.3" font-weight="700" fill="#fff" stroke="#000" stroke-width=".5" paint-order="stroke">'+(p.name||pos).slice(0,12)+'</text></g>'});
+  return s+'</svg>';
+}
+function render(pl,A,marks){
+  const sy=SS[state.s],sl=FORM[state.f];
+  const lbl=Object.keys(A);
+  const html='<div class="card"><h3>'+state.s+' · '+state.f+'</h3>'+pitch(pl,sl)+'<div class="small" style="margin-top:6px">Toca un jugador para resaltar su rol. Amarillo portero · azul defensa · verde medio · rojo delantero.</div></div>'+
+  '<div class="card"><h3>1. Pantalla de tácticas</h3>'+
+   '<div class="row"><span>Táctica preestablecida</span><b>'+sy.preset+'</b></div>'+
+   '<div class="row"><span>Estilo de creación de juego</span><b>'+sy.build+'</b></div>'+
+   '<div class="row"><span>Enfoque defensivo</span><b>'+sy.app+'</b></div>'+
+   '<div class="row"><span>Altura de la línea defensiva</span><b>'+sy.line+'</b></div>'+
+   (sy.note?'<div class="small" style="margin-top:6px"><b>Pros:</b> '+sy.note+'</div>':'')+'<div class="small" style="margin-top:6px">Rangos de la altura: '+Object.entries(APROACH).map(([k,v])=>k+' '+v).join(' · ')+'. Para afinar el número, párate sobre el enfoque y presiona Triángulo (PlayStation) o Y (Xbox).</div></div>'+
+  '<div class="card"><h3>2. Roles de jugadores (rol · enfoque)</h3>'+pl.map((p,i)=>'<div class="pl" id="pl'+i+'"><b>'+sl[i][0]+'</b> '+(p.name||'')+(p.ovr?' <span class="small">· '+p.ovr+'</span>':'')+'<br><span class="tag ed" data-k="r|'+baseName(p,sl[i][0],0)+'">'+rn(p,sl[i][0])[0]+'</span><span class="tag ed" data-k="f|'+baseName(p,sl[i][0],1)+'">'+rn(p,sl[i][0])[1]+'</span><div class="small">'+p.task+'</div></div>').join('')+'</div>'+
+  '<div class="card"><h3>3. Asignaciones</h3>'+lbl.map(k=>'<div class="row"><span>'+k+'</span><b>'+(A[k]===null?'—':nm(pl[A[k]],A[k],sl))+'</b></div>').join('')+
+   '<h3 style="margin-top:12px">Marcajes</h3>'+marks.map(m=>'<div class="row"><span>'+m.rival+'</span><b>'+nm(pl[m.by],m.by,sl)+'</b></div>').join('')+
+   '<div class="small" style="margin-top:6px">Con las medias puestas, se asigna al jugador mejor valorado de cada grupo.</div></div>'+
+  '<div class="card"><div class="small">Si un rol o enfoque se llama distinto en tu juego, tócalo (el recuadro gris) y escribe el nombre que te sale: se cambia en todos los jugadores y queda guardado. Los nombres de las tácticas preestablecidas y el enfoque Profundo pueden variar.</div></div>'+
+  '<div class="chips"><button class="btn" id="cp">Copiar resumen</button><button class="btn ghost" id="again">Elegir otra</button><button class="btn ghost" id="otherf">Otra formación</button><button class="btn ghost" id="rs">Borrar mis nombres</button><button class="btn ghost" id="nm">Nombres de roles: '+(LANG==='lat'?'Latinoamérica':'España')+'</button></div>';
+  const w=el('<div><div class="msg" style="max-width:100%">Listo, aquí está tu alineación:</div>'+html+'</div>');chat.appendChild(w);
+  w.querySelectorAll('.pp').forEach(g=>g.onclick=()=>{document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const d=w.querySelector('#pl'+g.dataset.i);d.classList.add('hl');d.scrollIntoView({behavior:'smooth',block:'center'})});
+  w.querySelectorAll('.tag.ed').forEach(t=>t.onclick=()=>{
+    if(t.querySelector('input'))return;
+    const key=t.dataset.k,cur=t.textContent;
+    t.innerHTML='<input style="width:150px;font:inherit;padding:2px 6px" value="'+cur.replace(/"/g,'&quot;')+'">';
+    const inp=t.querySelector('input');inp.focus();inp.select();
+    const done=()=>{const v=inp.value.trim();if(v&&v!==cur){OV[key]=v;saveOV();w.remove();render(pl,A,marks)}else t.textContent=cur};
+    inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+  });
+  w.querySelector('#rs').onclick=()=>{OV={};saveOV();w.remove();render(pl,A,marks)};
+  w.querySelector('#nm').onclick=()=>{LANG=LANG==='lat'?'esp':'lat';w.remove();render(pl,A,marks)};
+  w.querySelector('#again').onclick=()=>{me('Elegir otra');askMode()};
+  w.querySelector('#otherf').onclick=()=>{me('Otra formación');askForm()};
+  w.querySelector('#cp').onclick=async(e)=>{
+    const L=[state.s+' '+state.f,'Preestablecida: '+sy.preset+' | Creación de juego: '+sy.build+' | Enfoque defensivo: '+sy.app+' (línea '+sy.line+')',''];
+    pl.forEach((p,i)=>L.push(sl[i][0]+' '+p.name+' — '+rn(p,sl[i][0])[0]+' ('+rn(p,sl[i][0])[1]+'). '+p.task));
+    L.push('');Object.keys(A).forEach(k=>L.push(k+': '+(A[k]===null?'—':nm(pl[A[k]],A[k],sl))));
+    try{await navigator.clipboard.writeText(L.join('\n'));e.target.textContent='¡Copiado!'}catch(_){e.target.textContent='No se pudo copiar'}};
+}
+bot('¡Hola! Soy tu asistente de tácticas de FC 27. Te armo la alineación con la táctica preestablecida, el estilo de creación de juego, el enfoque defensivo, los roles y las asignaciones de cada jugador.');
+const EN_ES={'Goalkeeper':'Guardameta','Sweeper Keeper':'Guardameta líbero','Ball-Playing Keeper':'Guardameta con pies','Fullback':'Lateral','Falseback':'Lateral invertido','Wingback':'Carrilero','Attacking Wingback':'Carrilero ofensivo','Inverted Wingback':'Carrilero invertido','Defender':'Defensa','Stopper':'Marcador','Ball-Playing Defender':'Defensa con toque','Wide Back':'Central abierto','Holding':'Contención','Centre-Half':'Centrocampista','Deep-Lying Playmaker':'Pivote organizador','Wide Half':'Medio abierto','Box Crasher':'Pivote con llegada','Box-to-Box':'Todocampista','Playmaker':'Organizador','Half-Winger':'Interior','Shadow Striker':'Segundo punta','Classic 10':'Mediapunta clásico','Winger':'Extremo','Wide Midfielder':'Centrocampista abierto','Wide Playmaker':'Organizador abierto','Inside Forward':'Extremo interior','Advanced Forward':'Delantero móvil','Target Forward':'Punta de referencia','Poacher':'Cazagoles','False 9':'Falso 9'};
+const FEN={'Defend':'Defensivo','Balanced':'Equilibrado','Attack':'Ofensivo','Build-Up':'Creativo','Roaming':'Movimiento libre','Versatile':'Versátil','Ball-Winning':'Recuperación','Support':'Apoyo','Aggressive':'Agresivo','Wide':'Abierto','Complete':'Completo'};
+const GRL={GK:['Goalkeeper','Sweeper Keeper','Ball-Playing Keeper'],FB:['Fullback','Falseback','Wingback','Attacking Wingback','Inverted Wingback'],CB:['Defender','Stopper','Ball-Playing Defender','Wide Back'],CDM:['Holding','Centre-Half','Deep-Lying Playmaker','Wide Half','Box Crasher'],CM:['Box-to-Box','Holding','Deep-Lying Playmaker','Playmaker','Half-Winger'],CAM:['Playmaker','Shadow Striker','Half-Winger','Classic 10'],WM:['Winger','Wide Midfielder','Wide Playmaker','Inside Forward'],W:['Inside Forward','Winger','Wide Playmaker'],ST:['Advanced Forward','Target Forward','Poacher','False 9']};
+const ROLEFOC={'Goalkeeper':['Defend','Balanced'],'Sweeper Keeper':['Balanced','Build-Up'],'Ball-Playing Keeper':['Build-Up'],'Fullback':['Defend','Balanced','Versatile'],'Falseback':['Defend','Balanced'],'Wingback':['Balanced','Versatile'],'Attacking Wingback':['Support','Attack'],'Inverted Wingback':['Build-Up','Attack'],'Defender':['Defend','Balanced'],'Stopper':['Balanced','Defend'],'Ball-Playing Defender':['Build-Up','Defend'],'Wide Back':['Defend','Aggressive','Support'],'Holding':['Defend','Roaming'],'Centre-Half':['Defend'],'Deep-Lying Playmaker':['Defend','Roaming'],'Wide Half':['Build-Up','Defend'],'Box Crasher':['Balanced'],'Box-to-Box':['Balanced','Ball-Winning'],'Playmaker':['Balanced','Roaming','Attack'],'Half-Winger':['Balanced','Support','Roaming','Attack'],'Shadow Striker':['Attack'],'Classic 10':['Attack','Wide','Versatile'],'Winger':['Balanced','Attack','Versatile'],'Wide Midfielder':['Defend','Support','Build-Up'],'Wide Playmaker':['Attack'],'Inside Forward':['Balanced','Attack','Roaming'],'Advanced Forward':['Attack','Versatile'],'Target Forward':['Balanced','Attack','Wide'],'Poacher':['Attack','Versatile'],'False 9':['Build-Up','Attack']};
+const SG={POR:'GK',LI:'FB',LD:'FB',CAI:'FB',CAD:'FB',DFC:'CB',MCD:'CDM',MC:'CM',MCO:'CAM',MI:'WM',MD:'WM',EI:'W',ED:'W',DC:'ST'};
+const REQ={GK:['pase'],FB:['ritmo','fisico','pase'],CB:['ritmo','defensa','fisico','pase'],CDM:['pase','defensa','fisico'],CM:['pase','defensa','fisico'],CAM:['ritmo','tiro','pase','regate','fisico'],WM:['ritmo','tiro','regate','pase','defensa'],W:['ritmo','tiro','regate','pase'],ST:['ritmo','tiro','pase','regate','fisico']};
+const LBL={media:'Media',ritmo:'Ritmo',regate:'Regate',pase:'Pase',tiro:'Tiro',defensa:'Defensa',fisico:'Físico'};
+const DIFS=['Principiante','Aficionado','Semiprofesional','Profesional','Clase mundial','Leyenda','Ultimate'];
+const FAMS=[['','—'],['Base','Base'],['Role+','Role+'],['Role++','Role++'],['Fuera','Fuera de posición (!)']];
+const N=v=>{const x=parseInt(v,10);return isNaN(x)?null:x};
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const rd=x=>Math.round(x);
+const appr=l=>l<=30?'Profundo':l<=60?'Equilibrado':l<=90?'Elevado':'Agresivo';
+const esName=(en,pos)=>rn({role:EN_ES[en],focus:''},pos)[0];
+const esFoc=(en,f)=>rn({role:EN_ES[en],focus:FEN[f]||f},'MC')[1];
+const REFS={
+'4-2-1-3':['Dexerto (meta al lanzamiento): Contraataque, línea 55. Portero Goalkeeper Defend; laterales Fullback Defend; centrales Defender Defend; pivotes Box Crasher Balanced + Holding Defend; extremos Inside Forward Attack; CAM Shadow Striker Attack; delantero Advanced Forward Attack.','FUT.GG (pros): Equilibrado, línea 61.'],
+'4-4-1-1':['Dexerto: Contraataque, línea 45. Box-to-Box Balanced + Holding Defend; CAM Shadow Striker Attack; medios de banda Inside Forward Balanced; delantero Advanced Forward Attack.','Red Bull (estilo Tekkz): Pase corto, línea alta 61–65.','FUT.GG (pros): Equilibrado, línea 60.'],
+'4-1-2-1-2':['Dexerto (estrecho): Pase corto, línea 40. Holding Defend; Box-to-Box Balanced; CAM Classic 10 Attack; Target Forward Attack + Advanced Forward Attack.','FUT.GG (pros): Contraataque, línea 60.'],
+'4-2-2-2':['Dexerto: Pase corto, línea 40. Holding Defend + Box Crasher Balanced; Playmaker Balanced + Shadow Striker Attack; Target Forward Attack + Advanced Forward Attack.'],
+'4-3-3':['Dexerto: Contraataque, línea 60. Box-to-Box Balanced; Holding Defend; Shadow Striker Attack; extremos Inside Forward Balanced; Advanced Forward Attack.','FUT.GG (pros, 4-3-3 con pivote): Equilibrado, línea 60.']
+};
+
+function analyze(sl,pl,ctx){
+  const ids=pos=>sl.map(([p],i)=>p===pos?i:-1).filter(i=>i>=0);
+  const A=(i,k)=>N(pl[i][k]);
+  const res={};
+  const set=(i,en,foc,why,tag)=>{if(!(ROLEFOC[en]||[]).includes(foc))foc=ROLEFOC[en][0];res[i]={en,foc,why,tag:tag||'Criterio'}};
+  const cbs=ids('DFC'),paces=cbs.map(i=>A(i,'ritmo')).filter(x=>x!==null);
+  let line=50,lineWhy='Sin el ritmo de los centrales no puedo medir qué tan alta puede ir la línea: uso Equilibrado 50.';
+  if(paces.length){const fast=paces.filter(x=>x>=75).length,av=mean(paces);
+    if(fast===paces.length&&av>=78){line=68;lineWhy='Todos los centrales son rápidos (ritmo medio '+rd(av)+'): aguantan una línea alta.'}
+    else if(fast>=1&&av>=70){line=62;lineWhy='Hay al menos un central rápido (ritmo medio '+rd(av)+'): línea alta moderada.'}
+    else if(av>=65){line=52;lineWhy='Centrales de ritmo medio ('+rd(av)+'): línea equilibrada.'}
+    else if(av>=55){line=42;lineWhy='Centrales lentos ('+rd(av)+'): línea baja dentro de Equilibrado.'}
+    else{line=28;lineWhy='Centrales muy lentos ('+rd(av)+'): línea profunda.'}}
+  if(ctx.contras){line=Math.max(1,line-8);lineWhy+=' Bajé 8 porque te hacen contras.'}
+  const atk=[...ids('DC'),...ids('EI'),...ids('ED'),...ids('MI'),...ids('MD')];
+  const aP=mean(atk.map(i=>A(i,'ritmo')).filter(x=>x!==null));
+  const mid=[...ids('MC'),...ids('MCD'),...ids('MCO')];
+  const mP=mean(mid.map(i=>A(i,'pase')).filter(x=>x!==null));
+  let cs=aP===null?-99:aP-80,ss=mP===null?-99:mP-76;if(ctx.pierde)ss-=6;
+  let build='Equilibrado',buildWhy='No hay un perfil claro de ataque rápido ni de medio técnico: Equilibrado.';
+  if(cs>0&&cs>=ss){build='Contraataque';buildWhy='Atacantes rápidos (ritmo medio '+rd(aP)+'): atacan el espacio a la espalda en la transición.'}
+  else if(ss>0){build='Pase corto';buildWhy='Mediocampo con buen pase (medio '+rd(mP)+'): vienen a apoyar y mantienes la forma defensiva.'}
+  if(ctx.pierde&&build==='Pase corto'){build='Equilibrado';buildWhy='Pierdes balones atrás: prefiero Equilibrado antes que Pase corto.'}
+  // delanteros
+  const sts=ids('DC'),used={t:0,p:0,f:0};
+  const otherAtk=ids('MCO').length>0||sts.length>1;
+  sts.forEach(i=>{const p=pl[i],ri=A(i,'ritmo'),ti=A(i,'tiro'),pa=A(i,'pase'),re=A(i,'regate'),fi=A(i,'fisico');
+    const aer=/a[eé]re|cabez|aerial|header/i.test(p.ps||'');
+    if(pa!==null&&re!==null&&pa>=78&&re>=80&&otherAtk&&!used.f&&(ti===null||pa>=ti-5)){used.f=1;set(i,'False 9','Build-Up','Pase '+pa+' y regate '+re+': baja a crear espacio y hay otro atacante que llega al área.')}
+    else if(((fi!==null&&fi>=82)||aer)&&!used.t){used.t=1;set(i,'Target Forward',sts.length>1?'Balanced':'Attack',(aer?'PlayStyle aéreo':'Físico '+fi)+': sostiene el balón y descarga.')}
+    else if(ti!==null&&ri!==null&&ti>=84&&ri<76&&!used.p){used.p=1;set(i,'Poacher','Attack','Definidor ('+ti+' de tiro) y poco móvil (ritmo '+ri+').')}
+    else set(i,'Advanced Forward','Attack',ri!==null&&ti!==null?'Ritmo '+ri+' y tiro '+ti+': ataca el espacio a la espalda.':'Rol base del delantero: ataca el espacio a la espalda.')});
+  // extremos y medios de banda
+  [...ids('EI'),...ids('ED'),...ids('MI'),...ids('MD')].forEach(i=>{const pos=sl[i][0],wide=pos==='MI'||pos==='MD',ri=A(i,'ritmo'),ti=A(i,'tiro'),pa=A(i,'pase'),re=A(i,'regate'),df=A(i,'defensa');
+    if(wide&&df!==null&&df>=70&&(ti===null||ti<70))set(i,'Wide Midfielder','Support','Defensa '+df+' y poco tiro: ayuda al lateral y cubre la banda.');
+    else if(pa!==null&&ti!==null&&pa>=76&&pa>=ti+6)set(i,'Wide Playmaker','Attack','Su pase ('+pa+') supera a su tiro ('+ti+'): crea desde la banda.');
+    else if((ti!==null&&ti>=74)||(re!==null&&re>=80))set(i,'Inside Forward','Balanced','Tiro '+(ti===null?'?':ti)+' / regate '+(re===null?'?':re)+': se mete hacia dentro; el lateral debe cubrir la banda.');
+    else if(ri!==null&&ri>=80)set(i,'Winger','Balanced','Ritmo '+ri+': abierto para estirar la defensa y centrar; necesita delantero que remate.');
+    else set(i,'Inside Forward','Balanced',(ri===null&&ti===null)?'Sin atributos: uso el rol más común de pros en esta posición (Inside Forward).':'Sin un perfil claro: Inside Forward como base.')});
+  const ifSides=sl.map((s,i)=>(res[i]&&res[i].en==='Inside Forward')?i:-1).filter(i=>i>=0).length;
+  // mediapuntas
+  const mcos=ids('MCO');let play=0;
+  mcos.forEach((i,k)=>{const ri=A(i,'ritmo'),ti=A(i,'tiro'),pa=A(i,'pase'),re=A(i,'regate'),fi=A(i,'fisico');
+    if(ifSides>0&&pa!==null&&pa>=75&&!(ti!==null&&ti>=82)&&!play){play=1;set(i,'Playmaker','Balanced','Pase '+pa+': con extremos Inside Forward, un Playmaker crea más ocasiones dentro del área.','Guía')}
+    else if(ti!==null&&ti>=78&&(ri===null||ri>=68))set(i,'Shadow Striker','Attack','Tiro '+ti+': llega seguido al área.');
+    else if(pa!==null&&pa>=80&&(ti===null||pa>=ti)&&!play){play=1;set(i,'Playmaker','Balanced','Su pase/visión ('+pa+') es lo mejor y hay hueco entre medio y ataque.')}
+    else if(re!==null&&re>=82&&fi!==null&&fi<70)set(i,'Classic 10','Attack','Más creativo que físico (regate '+re+', físico '+fi+').');
+    else if(mcos.length>1)set(i,'Half-Winger','Balanced','Con dos mediapuntas, uno se abre a los carriles interiores.');
+    else set(i,'Shadow Striker','Attack',ti===null?'Sin atributos: rol más usado por pros en esta posición.':'Perfil de llegador por defecto.')});
+  // mediocentros
+  const hasCAM=mcos.length>0,hasCDM=ids('MCD').length>0;let dlp=0,half=0,pm=0;
+  ids('MC').forEach(i=>{const pa=A(i,'pase'),df=A(i,'defensa'),re=A(i,'regate'),fi=A(i,'fisico');
+    if(pa!==null&&pa>=82&&!hasCAM&&!pm){pm=1;set(i,'Playmaker','Attack','Pase '+pa+' y no hay mediapunta: él crea entre líneas.')}
+    else if(df!==null&&pa!==null&&df>=76&&df>=pa+3)set(i,'Holding','Defend','Defensa '+df+' es lo mejor que tiene: protege la defensa.');
+    else if(pa!==null&&pa>=78&&(df===null||df>=65)&&!dlp){dlp=1;set(i,'Deep-Lying Playmaker','Defend','Pase '+pa+': controla el juego desde atrás.')}
+    else if(re!==null&&pa!==null&&re>=80&&pa>=76&&hasCDM&&!half){half=1;set(i,'Half-Winger','Balanced','Técnico (regate '+re+', pase '+pa+') y hay pivote que cubre.')}
+    else set(i,'Box-to-Box',(df!==null&&fi!==null&&df>=72&&fi>=72)?'Ball-Winning':'Balanced',(fi!==null&&df!==null)?'Físico '+fi+' y defensa '+df+': aporta en ataque y defensa.':'Rol base del mediocentro: aporta en ataque y defensa.')});
+  // pivotes
+  const cdms=ids('MCD').sort((a,b)=>(A(b,'defensa')||0)-(A(a,'defensa')||0)),gap=!hasCAM&&ids('MC').length===0;
+  cdms.forEach((i,k)=>{const pa=A(i,'pase'),df=A(i,'defensa'),ti=A(i,'tiro'),fi=A(i,'fisico');
+    if(cdms.length===1){
+      if(pa!==null&&df!==null&&pa>=80&&df>=70&&pa>df)set(i,'Deep-Lying Playmaker','Defend','Pase '+pa+' y defensa '+df+': organiza desde atrás.');
+      else set(i,'Holding',gap?'Roaming':'Defend',gap?'Hay hueco grande entre medio y ataque: Roaming lo rellena.':'Protege la defensa.','Guía')}
+    else if(k===0)set(i,'Holding','Defend','Es el pivote con más defensa'+(df!==null?' ('+df+')':'')+': protege a los centrales.');
+    else if(pa!==null&&pa>=75)set(i,'Deep-Lying Playmaker','Defend','Pase '+pa+': reparte mientras el otro pivote protege.');
+    else if(ti!==null&&fi!==null&&ti>=65&&fi>=72)set(i,'Box Crasher','Balanced','Llega tarde al área y el otro pivote es defensivo.');
+    else set(i,'Holding','Defend','Sin perfil de llegada ni de pase: segundo pivote defensivo.')});
+  // laterales
+  const fbs=[...ids('LI'),...ids('LD'),...ids('CAI'),...ids('CAD')],narrow=(ids('MC').length+ids('MCD').length+mcos.length)>=3;let attackFB=0;
+  fbs.forEach(i=>{const pos=sl[i][0],left=sl[i][1]<50,ri=A(i,'ritmo'),fi=A(i,'fisico'),pa=A(i,'pase');
+    const wi=sl.map((s,j)=>j).filter(j=>['EI','MI','ED','MD'].includes(sl[j][0])&&((sl[j][1]<50)===left))[0];
+    const sideIF=wi!==undefined&&res[wi]&&res[wi].en==='Inside Forward';
+    if(pos==='CAI'||pos==='CAD'){
+      if((ri!==null&&ri<70)||(fi!==null&&fi<65))set(i,'Fullback','Defend','Poco ritmo/aguante para carrilero ('+(ri===null?'?':ri)+'/'+(fi===null?'?':fi)+'): mejor lateral defensivo.');
+      else set(i,'Wingback','Balanced','Carrilero: da amplitud a toda la banda.')}
+    else if(ri!==null&&fi!==null&&ri>=85&&fi>=78&&sideIF&&!attackFB&&!narrow&&!ctx.contras){attackFB=1;set(i,'Attacking Wingback','Attack','Ritmo '+ri+' y aguante '+fi+', y su extremo es Inside Forward: se suma al ataque y centra.')}
+    else if(ri!==null&&fi!==null&&ri>=76&&fi>=70&&sideIF&&!ctx.contras)set(i,'Wingback','Balanced','Ritmo '+ri+' y aguante '+fi+', y su extremo se mete por dentro: da amplitud.');
+    else if(pa!==null&&pa>=78&&!ctx.pierde&&!ctx.contras&&hasCDM)set(i,'Falseback','Balanced','Pase '+pa+' y hay pivote que cubre: se mete al medio con balón.');
+    else set(i,'Fullback','Defend',narrow?'Hay 3 o más medios por dentro: laterales mantienen posición (guía).':'Rol base del lateral.',narrow?'Guía':'Criterio')});
+  // línea: ajuste por laterales ofensivos
+  const wide=fbs.filter(i=>res[i].en==='Wingback'||res[i].en==='Attacking Wingback').length;
+  if(attackFB){line=Math.max(1,line-8);lineWhy+=' Bajé 8 por el lateral en Attack (riesgo de contra).'}
+  else if(wide&&ctx.pref==='Bandas'){line=Math.max(1,line-5);lineWhy+=' Bajé 5 porque atacas por bandas con laterales altos.'}
+  // centrales
+  const back3=cbs.length===3,pBaja=DIFS.indexOf(ctx.dif)<=2;let stop=0,bpd=0;
+  cbs.forEach(i=>{const x=sl[i][1],ri=A(i,'ritmo'),df=A(i,'defensa'),fi=A(i,'fisico'),pa=A(i,'pase');
+    if(back3&&(x<35||x>65))set(i,'Wide Back','Defend','En línea de 3, el central exterior rinde mejor como Wide Back (guía).','Guía');
+    else if(!stop&&ri!==null&&df!==null&&fi!==null&&ri>=78&&df>=80&&fi>=78&&line>=61){stop=1;set(i,'Stopper','Balanced','Rápido y agresivo (ritmo '+ri+', defensa '+df+'): sale a presionar antes de que reciban.')}
+    else if(!bpd&&pa!==null&&pa>=76&&!ctx.pierde&&pBaja){bpd=1;set(i,'Ball-Playing Defender','Build-Up','Pase '+pa+' y la presión rival es baja: inicia jugadas.')}
+    else set(i,'Defender','Defend','Rol base del central: marca y despeja.')});
+  // portero
+  ids('POR').forEach(i=>{const pa=A(i,'pase');
+    if(line>=61)set(i,'Sweeper Keeper','Balanced','Tu línea es alta ('+line+'): el portero debe cubrir la espalda (guía).','Guía');
+    else if(pa!==null&&pa>=75&&!ctx.pierde)set(i,'Sweeper Keeper','Balanced','Buen pase ('+pa+'): participa en la salida.');
+    else set(i,'Goalkeeper','Defend','Rol base del portero.')});
+  // familiaridad y alternativas
+  Object.keys(res).forEach(i=>{const p=pl[i],r=res[i];r.fam=p.fam||'';r.alt='';
+    if(p.fam==='Fuera')r.warn='Está fuera de posición (!): usa un rol simplificado con peor posicionamiento.';
+    if(p.cur&&p.cur!==r.en&&(p.fam==='Role+'||p.fam==='Role++'))r.alt='Ya tiene '+p.cur+' en '+p.fam+': es opción válida; decide por equilibrio del equipo.'});
+  return {res,line,lineWhy,build,buildWhy,narrow,ifSides,aP,mP,ids,attackFB};
+}
+
+function reqMissing(sl,pl){const out=[];
+  sl.forEach(([pos],i)=>{const miss=REQ[SG[pos]].filter(k=>N(pl[i][k])===null);if(miss.length)out.push((pl[i].name||pos+' '+(i+1))+' ('+pos+'): '+miss.map(k=>LBL[k]).join(', '))});
+  return out}
+
+function analystForm(){
+  const sl=FORM[state.f];
+  const cell=(k,i)=>'<div><div class="lb">'+LBL[k]+'</div><input class="a" data-k="'+k+'" inputmode="numeric" maxlength="3"></div>';
+  const rows=sl.map(([pos],i)=>'<div class="pf" data-i="'+i+'"><div class="r2"><b>'+pos+'</b><input class="n" placeholder="Nombre"></div><div class="g4">'+['media','ritmo','regate','pase'].map(k=>cell(k)).join('')+['tiro','defensa','fisico'].map(k=>cell(k)).join('')+'<div><div class="lb">Familiaridad</div><select class="fam">'+FAMS.map(f=>'<option value="'+f[0]+'">'+f[1]+'</option>').join('')+'</select></div></div><select class="cr" style="width:100%;margin-top:6px"><option value="">Rol que ya tiene (opcional)</option>'+GRL[SG[pos]].map(e=>'<option value="'+e+'">'+esName(e,pos)+' ('+e+')</option>').join('')+'</select><input class="ps" placeholder="PlayStyles (opcional)" style="width:100%;margin-top:6px"></div>').join('');
+  const ctrl='<div class="pf"><div class="lb">Dificultad</div><select id="dif" style="width:100%">'+DIFS.map(d=>'<option'+(d==='Leyenda'?' selected':'')+'>'+d+'</option>').join('')+'</select><label class="ck"><input type="checkbox" id="pierde"> Pierdo balones atrás</label><label class="ck"><input type="checkbox" id="contras"> Me hacen contras</label><div class="lb">Prefiero atacar por</div><select id="pref" style="width:100%"><option value="">Sin preferencia</option><option>Bandas</option><option>Centro</option></select></div>';
+  const w=el('<div class="card"><h3>Tus jugadores · '+state.f+'</h3><div class="small">Llena lo que tengas. Los atributos clave de cada posición son los que usa el análisis; si falta alguno te pregunto una sola vez. No invento estadísticas.</div>'+rows+ctrl+'<div class="chips"><button class="btn" id="an">Analizar</button></div></div>');
+  add(w);
+  const collect=()=>{const pl=sl.map((s,i)=>{const b=w.querySelector('.pf[data-i="'+i+'"]');const o={name:b.querySelector('.n').value.trim(),fam:b.querySelector('.fam').value,cur:b.querySelector('.cr').value,ps:b.querySelector('.ps').value};b.querySelectorAll('.a').forEach(x=>o[x.dataset.k]=x.value);return o});
+    return {pl,ctx:{dif:w.querySelector('#dif').value,pierde:w.querySelector('#pierde').checked,contras:w.querySelector('#contras').checked,pref:w.querySelector('#pref').value}}};
+  const run=(force)=>{const {pl,ctx}=collect();const miss=reqMissing(sl,pl);
+    if(miss.length&&!force){const q=el('<div class="msg">Me faltan datos para decidir bien: <br>'+miss.map(m=>'• '+m).join('<br>')+'<br><b>¿Los completas o analizo con lo que tengo?</b><div class="chips"><button class="btn ghost" id="fo">Analizar con lo que tengo</button></div></div>');add(q);q.querySelector('#fo').onclick=()=>{q.querySelector('#fo').disabled=true;run(true)};return}
+    showAnalysis(sl,pl,ctx,miss)};
+  w.querySelector('#an').onclick=()=>run(false);
+}
+
+function showAnalysis(sl,pl,ctx,miss){
+  const R=analyze(sl,pl,ctx),res=R.res,line=R.line;
+  const T=t=>'<span class="tag" style="font-size:11px">'+t+'</span>';
+  const names=pl.map((p,i)=>({name:p.name||sl[i][0]+' '+(i+1),i}));
+  const nameOf=i=>pl[i].name||sl[i][0]+' '+(i+1);
+  // diagnóstico
+  const D=[];
+  const cbp=R.ids('DFC').map(i=>N(pl[i].ritmo)).filter(x=>x!==null);
+  if(cbp.length)D.push('Centrales: ritmo medio '+rd(mean(cbp))+' ('+cbp.filter(x=>x>=75).length+' de '+cbp.length+' con 75 o más).');
+  if(R.aP!==null)D.push('Ataque: ritmo medio '+rd(R.aP)+(()=>{const t=mean(sl.map((s,i)=>['DC','EI','ED','MI','MD','MCO'].includes(s[0])?N(pl[i].tiro):null).filter(x=>x!==null));return t===null?'':' y tiro medio '+rd(t)})()+'.');
+  const ps=sl.map((s,i)=>({i,v:N(pl[i].pase)})).filter(x=>x.v!==null).sort((a,b)=>b.v-a.v);
+  if(ps.length)D.push('Mejor pase: '+nameOf(ps[0].i)+' ('+ps[0].v+').');
+  const ds=sl.map((s,i)=>({i,v:N(pl[i].defensa)})).filter(x=>x.v!==null&&['DFC','LI','LD','CAI','CAD','MCD'].includes(sl[x.i][0])).sort((a,b)=>a.v-b.v);
+  if(ds.length)D.push('Punto débil defensivo: '+nameOf(ds[0].i)+' ('+sl[ds[0].i][0]+', defensa '+ds[0].v+').');
+  const cx=[];if(ctx.pierde)cx.push('pierdes balones atrás');if(ctx.contras)cx.push('sufres contras');if(ctx.pref)cx.push('prefieres atacar por '+ctx.pref.toLowerCase());
+  D.push('Contexto: '+ctx.dif+(cx.length?', '+cx.join(', '):'')+'.');
+  if(D.length<2)D.unshift('Con los datos que diste casi no se puede perfilar la plantilla; completa ritmo, pase y defensa.');
+  // sinergias y riesgos
+  const S4=[];
+  if(R.ifSides>0&&sl.some((s,i)=>res[i]&&res[i].en==='Playmaker'&&s[0]==='MCO'))S4.push('Inside Forward + CAM Playmaker: crea más ocasiones dentro del área. <i>(dato de guías)</i>');
+  if(sl.some((s,i)=>res[i]&&res[i].en==='False 9'))S4.push('False 9 funciona mejor con otro atacante que llegue al área: en tu formación lo hay. <i>(dato de guías)</i>');
+  if(sl.some((s,i)=>res[i]&&res[i].en==='Holding'&&res[i].foc==='Roaming'))S4.push('Holding con Roaming rellena el hueco entre medio y ataque, pero deja menos protección. <i>(dato de guías)</i>');
+  const wb=sl.map((s,i)=>i).filter(i=>res[i]&&(res[i].en==='Wingback'||res[i].en==='Attacking Wingback'));
+  if(wb.length&&line>=61)S4.push('Laterales altos con línea '+line+': si te hacen contra, baja la línea 5–8. <i>(criterio mío)</i>');
+  if(R.narrow)S4.push('Hay 3 o más medios por dentro: centrales y laterales deben mantener posición porque el espacio se castiga. <i>(dato de guías)</i>');
+  sl.forEach((s,i)=>{if(pl[i].fam==='Fuera'&&S4.length<4)S4.push(nameOf(i)+' está fuera de posición (!): rol simplificado y peor posicionamiento.')});
+  if(!S4.length)S4.push('Sin choques claros entre los roles elegidos. <i>(criterio mío)</i>');
+  // tabla
+  const rows=sl.map(([pos],i)=>{const r=res[i];const es=rn({role:EN_ES[r.en],focus:FEN[r.foc]||r.foc},pos);
+    return '<div class="pl"><b>'+pos+'</b> '+nameOf(i)+'<br><span class="tag ed" data-k="r|'+baseName({role:EN_ES[r.en],focus:FEN[r.foc]||r.foc},pos,0)+'">'+es[0]+'</span><span class="tag ed" data-k="f|'+baseName({role:EN_ES[r.en],focus:FEN[r.foc]||r.foc},pos,1)+'">'+es[1]+'</span> <span class="small">('+r.en+' · '+r.foc+')</span>'+(r.fam?' '+T(r.fam==='Fuera'?'Fuera de posición':r.fam):'')+'<div class="small">'+T(r.tag)+' '+r.why+'</div>'+(r.alt?'<div class="small">Alternativa: '+r.alt+'</div>':'')+(r.warn?'<div class="small" style="color:#f2b134">⚠ '+r.warn+'</div>':'')+'</div>'}).join('');
+  const lineW=Math.max(1,line-15),lineL=Math.min(100,line+10);
+  const b2=['<b>Ganando (proteger):</b> baja la línea a ~'+lineW+' ('+appr(lineW)+'), laterales en Fullback · Defend y mantén la forma. <i>(guía + criterio mío)</i>',
+    '<b>Perdiendo (buscar el gol):</b> sube la línea a ~'+lineL+' ('+appr(lineL)+'). Una guía de la comunidad sugiere un 4-4-2 plano en Equilibrado con línea Alta, portero Sweeper Keeper y dos Box-to-Box en Equilibrado. <i>(sugerencia de una guía; no verificada)</i>'];
+  const tests=['Aplica la táctica y revisa el <b>Resumen táctico</b> del juego (Ataque, Defensa, Amplitud, Resistencia, Longitud y Construcción).','Juega 2 partidos con <b>'+R.build+'</b> y 2 con <b>Equilibrado</b> y compara cuántas ocasiones y contras recibes.','Prueba la línea en '+Math.max(1,line-5)+' y en '+Math.min(100,line+5)+' y quédate con la que menos contras te deje.'];
+  const refs=REFS[state.f]||(state.f==='4-1-2-1-2'?REFS['4-1-2-1-2']:null);
+  const miss2=miss.slice();
+  const html='<div class="msg" style="max-width:100%">Listo, este es el análisis de tu '+state.f+':</div>'+
+  '<div class="card"><h3>1. Diagnóstico</h3>'+D.map(x=>'<div class="small" style="margin-bottom:4px">• '+x+'</div>').join('')+'</div>'+
+  '<div class="card"><h3>2. Táctica recomendada</h3><div class="r"><span>Formación</span><b>'+state.f+'</b></div><div class="r"><span>Estilo de creación de juego</span><b>'+R.build+'</b></div><div class="small">'+T('Criterio')+' '+R.buildWhy+'</div><div class="r" style="margin-top:8px"><span>Enfoque defensivo</span><b>'+appr(line)+'</b></div><div class="r"><span>Altura de línea</span><b>'+line+'</b></div><div class="small">'+T('Criterio')+' '+R.lineWhy+'</div><div class="small" style="margin-top:6px">Rangos de las guías: Profundo 1–30 (base 25) · Equilibrado 31–60 (base 50) · Alto 61–90 (base 70) · Agresivo 91–100 (base 95).</div></div>'+
+  '<div class="card"><h3>3. Roles por posición</h3><div class="small" style="margin-bottom:6px">'+T('Guía')+' dato de las guías · '+T('Criterio')+' regla práctica mía, no dato oficial. Toca un rol para ponerle el nombre exacto de tu juego.</div>'+rows+'</div>'+
+  '<div class="card"><h3>4. Sinergias y riesgos</h3>'+S4.slice(0,4).map(x=>'<div class="small" style="margin-bottom:4px">• '+x+'</div>').join('')+'</div>'+
+  '<div class="card"><h3>5. Plan B</h3>'+b2.map(x=>'<div class="small" style="margin-bottom:4px">'+x+'</div>').join('')+'</div>'+
+  '<div class="card"><h3>6. Qué probar</h3>'+tests.map((x,k)=>'<div class="small" style="margin-bottom:4px">'+(k+1)+'. '+x+'</div>').join('')+'<div class="small">Después mándame en el chat los 3 puntos fuertes y los 3 a mejorar del Resumen táctico y lo ajusto.</div></div>'+
+  (refs?'<div class="card"><h3>Para comparar (comunidad, sin verificar)</h3>'+refs.map(x=>'<div class="small" style="margin-bottom:4px">• '+x+'</div>').join('')+'<div class="small">Las fuentes se contradicen: prueba ambas.</div></div>':'')+
+  '<div class="card"><h3>7. Datos que faltaron o no pude verificar</h3>'+(miss2.length?miss2.map(x=>'<div class="small">• '+x+'</div>').join(''):'<div class="small">• No faltó ningún atributo clave.</div>')+'<div class="small">• Los nombres de roles y focos pueden cambiar entre versiones; si en tu pantalla salen distinto, tócalos y escribe el tuyo.</div><div class="small">• Los umbrales (por ejemplo ritmo 75 = rápido) son mi criterio, no datos del juego.</div></div>';
+  const w=el('<div>'+html+'</div>');chat.appendChild(w);
+  w.querySelectorAll('.tag.ed').forEach(t=>t.onclick=()=>{
+    if(t.querySelector('input'))return;const key=t.dataset.k,cur=t.textContent;
+    t.innerHTML='<input style="width:150px" value="'+cur.replace(/"/g,'&quot;')+'">';const inp=t.querySelector('input');inp.focus();inp.select();
+    const done=()=>{const v=inp.value.trim();if(v&&v!==cur){OV[key]=v;saveOV();w.remove();showAnalysis(sl,pl,ctx,miss)}else t.textContent=cur};
+    inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()}});
+  w.scrollIntoView&&w.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function askAnalyst(){
+  bot('Elige tu formación (puede ser cualquiera). Después te pido los datos de cada posición.');
+  const rec=['4-2-1-3','4-3-1-2','4-1-2-1-2','4-4-1-1','4-4-2','4-2-3-1','4-3-3'];
+  chips([...rec.map(f=>['★ '+f,f,true]),...Object.keys(FORM).filter(f=>!rec.includes(f)).map(f=>[f,f])],f=>{state.f=f;state.s=null;analystForm()});
+}
+const BQ={'GK':'POR','RB':'LD','LB':'LI','CB':'DFC','CM':'MC','CAM':'MCO','LM':'MI','RM':'MD','ST':'DC','CDM':'MCD','LW':'EI','RW':'ED'};
+const BUD=[
+{k:'10K · Eldorado',f:'4-5-1',tot:'9.180',src:'Eldorado (precios de predicción de lanzamiento). La guía no da ligas ni clubes.',p:[['GK','Wladimiro Falcone',830],['RB','Wesley França',1000],['CB','Gianluca Mancini',800],['CB','Mario Gila',950],['LB','Nathaniel Brown',650],['RM','Estêvão Willian',950],['CM','Mamadou Sangaré',850],['CM','Leon Goretzka',900],['CM','Mikel Merino',750],['LM','Christos Tzolis',700],['ST','Eli Junior Kroupi',800]]},
+{k:'10K · Dexerto',f:'4-4-1-1',lg:'Premier League',src:'Dexerto (sin precios; formación deducida por posiciones). La guía no trae delantero.',p:[['GK','Lammens',0,'Manchester United'],['LB','Hall',0,'Newcastle'],['CB','Mukiele',0,'Sunderland'],['CB','Alderete',0,'Sunderland'],['RB','Pedro Porro',0,'Tottenham'],['CM','Zubimendi',0,'Arsenal'],['CM','Kamara',0,'Aston Villa'],['CAM','Xavi Simons',0,'Tottenham'],['LM','Ndiaye',0,'Manchester City'],['RM','Sarr',0,'Crystal Palace'],['ST','Delantero barato de la Premier League (no viene en la guía)',0,'?PL']]},
+{k:'25K · Eldorado',f:'4-4-1-1',tot:'24.750',src:'Eldorado (precios de predicción de lanzamiento). La guía no da ligas ni clubes.',p:[['GK','Wladimiro Falcone',1300],['RB','Djed Spence',850],['CB','Maya Le Tissier',3000],['CB','Dávid Hancko',700],['LB','Álvaro Carreras',3200],['RM','Géraldine Reuteler',1200],['CM','Adrien Rabiot',3000],['CM','Manuela Giugliano',2800],['LM','Alyssa Thompson',3100],['CAM','Paulo Dybala',3000],['ST','Nicole Anyomi',2600]]},
+{k:'20K · Dexerto',f:'4-2-3-1',lg:'LaLiga',src:'Dexerto (sin precios; formación deducida por posiciones)',p:[['GK','Lunin',0,'Real Madrid'],['RB','Dumfries',0,'Real Madrid'],['CB','Cuti Romero',0,'Atletico de Madrid'],['CB','Marc Pubill',0,'Atletico de Madrid'],['LB','Joao Cancelo',0,'Barcelona'],['CDM','Hojlund',0,'Atletico de Madrid'],['CDM','Pablo Barrios',0,'Atletico de Madrid'],['CAM','Dani Olmo',0,'Barcelona'],['RW','Arda Guler',0,'Real Madrid'],['LW','Anthony Gordon',0,'Barcelona'],['ST','Endrick',0,'Real Madrid']]},
+{k:'50K · Eldorado',f:'4-4-1-1',tot:'37.700',src:'Eldorado (precios de predicción de lanzamiento). La guía no da ligas ni clubes.',p:[['GK','David De Gea',900],['RB','Jonathan Clauss',700],['CB','Dávid Hancko',900],['CB','Marc Pubill',950],['LB','Olga Carmona',1700],['LM','Melvin Bard',650],['CM','Warren Zaïre-Emery',5300],['CM','Senny Mayulu',850],['CAM','Fermín López',21750],['RM','Barış Alper Yılmaz',2000],['ST','Alba Redondo',2000]]},
+{k:'50K · Dexerto',f:'4-4-1-1',lg:'Premier League',src:'Dexerto (sin precios; formación deducida por posiciones)',p:[['GK','Pickford',0,'Everton'],['LB',"Nico O'Reilly",0,'Manchester City'],['CB','Guehi',0,'Manchester City'],['CB','Murillo',0,'Nottingham Forest'],['RB','Matheus Nunes',0,'Manchester City'],['CM','Enzo Fernandez',0,'Manchester City'],['CM','Odegaard',0,'Arsenal'],['CAM','Morgan Rogers',0,'Chelsea'],['LM','Rashford',0,'Manchester United'],['RM','Chiesa',0,'Liverpool'],['ST','Joao Pedro',0,'Chelsea']]}
+];
+
+const CLG={'Manchester United':'Premier League','Newcastle':'Premier League','Sunderland':'Premier League','Tottenham':'Premier League','Arsenal':'Premier League','Aston Villa':'Premier League','Manchester City':'Premier League','Crystal Palace':'Premier League','Everton':'Premier League','Nottingham Forest':'Premier League','Chelsea':'Premier League','Liverpool':'Premier League','Real Madrid':'LaLiga','Atletico de Madrid':'LaLiga','Barcelona':'LaLiga','?PL':'Premier League'};
+const LGLINKS=[['Serie A','Falcone (Lecce), Kean (Fiorentina), Palestra (Cagliari), Kolo Muani (Juventus), Mancini y Tomori'],['Bundesliga','Kobel, Schlotterbeck y Adeyemi (Dortmund), Reuteler (Eintracht Frankfurt), Anton y Baumann'],['Ligue 1','Zaïre-Emery y Mayulu (PSG), Bard (Nice), Zakaria, Amoura y Becho'],['LaLiga','Asencio, Cubarsí, Lunin, Nico Williams, Camavinga y Balde']];
+function chemCalc(b){
+  const known=b.p.filter(x=>x[3]&&CLG[x[3]]);
+  const lc={},cc={};known.forEach(x=>{const l=CLG[x[3]];lc[l]=(lc[l]||0)+1;cc[x[3]]=(cc[x[3]]||0)+1});
+  const lp=n=>n>=8?3:n>=5?2:n>=3?1:0,cp=n=>n>=7?3:n>=4?2:n>=2?1:0;
+  let tot=0;const per=b.p.map(x=>{if(!x[3]||!CLG[x[3]])return null;const l=CLG[x[3]];return Math.min(3,lp(lc[l])+cp(cc[x[3]]||0))});
+  per.forEach(v=>{if(v!==null)tot+=v});
+  const unk=per.filter(v=>v===null).length,pend=b.p.filter(x=>x[3]==='?PL').length;
+  return {per,tot,unk,pend}}
+function askBudget(){
+  bot('¿Qué presupuesto tienes? Son plantillas de guías de FC 27; los roles los asigno yo, no tienes que escribir nada.');
+  const lv=['10K','20K','25K','50K'];
+  chips(lv.map(l=>[l+' monedas',l]),l=>{
+    const opts=BUD.filter(b=>b.k.startsWith(l));
+    bot('Elige la guía que quieres seguir:');
+    chips(opts.map(b=>[b.k.split(' · ')[1]+' · '+b.f,b.k]),k=>showBudget(BUD.find(b=>b.k===k)))})
+}
+const ALT={POR:'Portero líbero · Equilibrado (41% en 4-3-3 con pivote)',LI:'Lateral · Equilibrado (56–75% en 4-3-1-2 y 4-2-3-1)',LD:'Lateral · Equilibrado (56–75% en 4-3-1-2 y 4-2-3-1)',MCD:'Mediocampista creador · Creación (57% en doble pivote 4-2-1-3)',MC:'Todoterreno · Recuperación (45–55% en 4-3-1-2 y 4-1-2-1-2)',MCO:'Creador · Equilibrado (48% en 4-2-1-3)',DC:'Falso 9 · Atacar (41% en 4-3-3 con pivote)'};
+function showBudget(b){
+  const sl=FORM[b.f],used=new Set(),assign=[];
+  b.p.forEach(pl=>{const want=BQ[pl[0]];let i=sl.findIndex((s,j)=>s[0]===want&&!used.has(j));if(i<0)i=sl.findIndex((s,j)=>!used.has(j));used.add(i);assign[i]=pl});
+  const R=analyze(sl,sl.map(()=>({})),{dif:'Leyenda'});
+  const line=60,es=(i)=>rn({role:EN_ES[R.res[i].en],focus:FEN[R.res[i].foc]||R.res[i].foc},sl[i][0]);
+  const T=t=>'<span class="tag" style="font-size:11px">'+t+'</span>';
+  const CH=chemCalc(b),cpl={};b.p.forEach((x,k)=>cpl[x[1]]=CH.per[k]);
+  const rows=sl.map((s,i)=>{const p=assign[i],r=es(i);const cv=cpl[p[1]];return '<div class="pl"><b>'+s[0]+'</b> '+p[1]+(p[3]?' <span class="small">· '+(p[3]==='?PL'?'Premier League':p[3]+' ('+CLG[p[3]]+')')+'</span>':'')+(cv!=null?' <span class="tag" style="font-size:11px">Quím. '+cv+'/3</span>':'')+(p[2]?' <span class="small">· '+p[2].toLocaleString('es-MX')+' monedas</span>':'')+'<br><span class="tag">'+r[0]+'</span><span class="tag">'+r[1]+'</span> <span class="small">(rol más usado por pros)</span>'+(ALT[s[0]]?'<div class="small">Alternativa: '+ALT[s[0]]+'</div>':'')+'</div>'}).join('');
+  const html='<div class="msg" style="max-width:100%">Equipo de '+b.k+' · '+b.f+'</div>'+
+  '<div class="card"><h3>Táctica</h3><div class="r"><span>Formación</span><b>'+b.f+'</b></div><div class="r"><span>Creación de juego</span><b>Equilibrado</b></div><div class="r"><span>Enfoque defensivo</span><b>Equilibrado/Alto · línea '+line+'</b></div><div class="small" style="margin-top:6px">Los pros usan sobre todo creación Equilibrada y línea cerca de 60 (FUT.GG). Si tus centrales son lentos, baja a 45–50.</div></div>'+
+  '<div class="card"><h3>Liga y química</h3>'+(b.lg?'<div class="r"><span>Liga del equipo</span><b>'+b.lg+'</b></div><div class="r"><span>Química calculada</span><b>'+CH.tot+'/33</b></div><div class="small" style="margin-top:6px">'+(CH.tot>=33?'Todos de la misma liga: con cada jugador en su posición natural llega a 33. ':'')+'Cálculo con liga y club (umbrales de FC 26: liga 3/5/8, club 2/4/7). Verifica los 33 en el juego: el jugador debe ir en su posición y el reglamento de FC 27 puede variar.'+(CH.pend?' Falta delantero: elige uno barato de '+b.lg+'.':'')+'</div>':'<div class="small">Esta guía no trae ligas ni clubes, así que no puedo asegurar los 33. Para 33 de química usa los equipos de Dexerto (una sola liga) o cambia a jugadores de una liga.</div>')+'<div class="small" style="margin-top:8px">Otras ligas baratas para enlazar:</div>'+LGLINKS.map(x=>'<div class="small"><b>'+x[0]+'</b>: '+x[1]+'</div>').join('')+'</div>'+
+  '<div class="card"><h3>Jugadores y roles</h3>'+rows+(b.tot?'<div class="small" style="margin-top:6px">Total de la guía: '+b.tot+' monedas.</div>':'')+'</div>'+
+  '<div class="card"><h3>Ojo</h3><div class="small">Fuente: '+b.src+'. Los precios cambian a diario y estos son de lanzamiento: revísalos en FUTBIN o FUT.GG antes de comprar. Los roles son por posición, sin atributos; con tus jugadores reales usa el modo Analista.</div></div>'+
+  '<div class="chips"><button class="btn ghost" id="bb">Otro presupuesto</button><button class="btn ghost" id="bm">Menú</button></div>';
+  const w=el('<div>'+html+'</div>');chat.appendChild(w);w.scrollIntoView&&w.scrollIntoView({behavior:'smooth',block:'start'});
+  w.querySelector('#bb').onclick=askBudget;w.querySelector('#bm').onclick=askMode;
+}
+
+
+const RED='#ff3b3b';
+const fpn=(pos,r)=>rn({role:EN_ES[r[0]]||r[0],focus:FEN[r[1]]||r[1]},pos).join(' · ');
+function topForms(){const us=f=>{const m=(PD[f].u||'').match(/Pros (\d+)%/);return m?+m[1]:0};
+  return Object.keys(PD).filter(f=>FORM[f]&&!PD[f].np&&us(f)>0).sort((a,b)=>us(b)-us(a)).slice(0,5).map(f=>[f,us(f)])}
+function bestOfD(o,i){return Object.keys(o).sort((a,b)=>o[b][i]-o[a][i])[0]}
+function showTop(){
+  add(el('<div class="msg" style="max-width:100%">🏆 Las 5 formaciones que más usan los pros (FUT.GG). Sin especular: cada una con lo más usado por los pros en táctica y roles.</div>'));
+  topForms().forEach(([f,u],ix)=>{const d=PD[f],sl=FORM[f],bu=bestOfD(d.b,1),ln=bestOfD(d.l,1),cnt={};
+    const rows=sl.map(([pos])=>{const key=SPK2(pos,d),list=d[key];if(!list)return '';const t=list.slice().sort((a,b)=>b[3]-a[3])[0];return '<div class="small"><b>'+pos+'</b> '+fpn(pos,t)+' · '+t[3]+'%</div>'}).join('');
+    const c=el('<div class="card"><h3>#'+(ix+1)+' · '+f+' <span class="small">('+u+'% de los pros)</span></h3><div class="r"><span>Creación de juego</span><b>'+bu+' · '+d.b[bu][1]+'%</b></div><div class="r"><span>Enfoque defensivo</span><b>'+bd(ln)+' · '+d.l[ln][1]+'%</b></div>'+rows+(d.w?'<div class="small" style="color:#ffb347">⚠ '+d.w+'</div>':'')+'<div class="chips"><button class="btn" data-o="1">Abrir completa</button><button class="btn ghost" data-o="2">Ajustar mis roles</button></div></div>');
+    add(c);c.querySelector('[data-o="1"]').onclick=()=>{go('armar');CB.f=f;CB.m='pred';CB.bs='';showCombo(f,['pros'],'pred')};
+    c.querySelector('[data-o="2"]').onclick=()=>{MY.f=f;MY.sel=null;go('mis')}});
+  add(el('<div class="small">Los porcentajes son de uso de los pros, no de victorias. Datos de FUT.GG; algunas formaciones tienen poca muestra.</div>'));
+}
+const bd=x=>x;
+let MY={f:'4-2-1-3',sel:null,bu:null,ln:null};
+function showMine(){MY.cr=null;
+  const f=MY.f,d=PD[f],sl=FORM[f];
+  if(!MY.sel||MY.sel.length!==sl.length){MY.sel=sl.map(([pos])=>{const key=SPK2(pos,d),l=d[key];return l?l.indexOf(l.slice().sort((a,b)=>b[3]-a[3])[0]):-1});MY.bu=bestOfD(d.b,1);MY.ln=bestOfD(d.l,1)}
+  const box=el('<div class="card"><h3 style="color:'+RED+'">🔴 Arma tus roles</h3><div class="small">Elige formación y el rol de cada posición. El bot calcula qué tan bien respaldado está por los pros y la comunidad y te lo marca en rojo.</div><div class="lb">Formación</div><div class="chips" id="mf"></div><div class="lb">Creación de juego</div><select id="mb"></select><div class="lb">Enfoque defensivo</div><select id="ml"></select><div id="mr"></div><div class="chips"><button class="btn" id="ma" style="background:'+RED+';color:#fff">Analizar mi alineación</button></div></div>');
+  add(box);
+  const mf=box.querySelector('#mf');mf.innerHTML=Object.keys(PD).filter(x=>FORM[x]).map(x=>'<button class="chip'+(x===f?' rec':'')+'" data-f="'+x+'">'+(x===f?'✓ ':'')+x+'</button>').join('');
+  mf.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{MY.f=b.dataset.f;MY.sel=null;go('mis')});
+  box.querySelector('#mb').innerHTML=Object.keys(d.b).map(k=>'<option value="'+k+'"'+(k===MY.bu?' selected':'')+'>'+k+'  (pros '+d.b[k][1]+'%)</option>').join('');
+  box.querySelector('#ml').innerHTML=Object.keys(d.l).map(k=>'<option value="'+k+'"'+(k===MY.ln?' selected':'')+'>'+k+'  (pros '+d.l[k][1]+'%)</option>').join('');
+  box.querySelector('#mr').innerHTML=sl.map(([pos],i)=>{const key=SPK2(pos,d),l=d[key];if(!l)return '<div class="lb">'+pos+' · sin datos</div>';return '<div class="lb">'+pos+'</div><select data-i="'+i+'">'+l.map((r,j)=>'<option value="'+j+'"'+(j===MY.sel[i]?' selected':'')+'>'+fpn(pos,r)+'  (pros '+r[3]+'%)</option>').join('')+'</select>'}).join('');
+  box.querySelector('#ma').onclick=()=>{MY.bu=box.querySelector('#mb').value;MY.ln=box.querySelector('#ml').value;box.querySelectorAll('[data-i]').forEach(x=>MY.sel[+x.dataset.i]=+x.value);analyzeMine(f)}
+}
+function analyzeMine(f){
+  const d=PD[f],sl=FORM[f];let tot=0,n=0;const res=[];
+  sl.forEach(([pos],i)=>{const key=SPK2(pos,d),l=d[key];if(!l)return;const r=(MY.cr&&MY.cr[i])||l[MY.sel[i]],bP=Math.max(...l.map(x=>x[3])),bC=Math.max(...l.map(x=>x[2]));
+    const sc=Math.round(100*(0.6*r[3]/bP+0.4*r[2]/bC)),best=l.slice().sort((a,b)=>(0.6*b[3]+0.4*b[2])-(0.6*a[3]+0.4*a[2]))[0];tot+=sc;n++;res.push({pos,r,sc,best,alt:best!==r})});
+  const bs=Math.round(100*d.b[MY.bu][1]/Math.max(...Object.values(d.b).map(x=>x[1]))),ls=Math.round(100*d.l[MY.ln][1]/Math.max(...Object.values(d.l).map(x=>x[1])));
+  const ov=Math.round(0.8*(tot/n)+0.1*bs+0.1*ls);
+  const lab=ov>=90?'Muy respaldada':ov>=75?'Buena':ov>=55?'Arriesgada':'Poco usada: es apuesta';
+  const rows=res.map(x=>'<div class="pl" style="border-left:4px solid '+RED+';padding-left:8px"><b>'+x.pos+'</b> <span class="tag" style="color:'+RED+';border-color:'+RED+'">'+fpn(x.pos,x.r)+'</span> <b style="color:'+RED+'">'+x.sc+'%</b><div class="small">pros '+x.r[3]+'% · comunidad '+x.r[2]+'%</div>'+(x.alt&&x.sc<90?'<div class="small">Mejor respaldado: '+fpn(x.pos,x.best)+' (pros '+x.best[3]+'%, comunidad '+x.best[2]+'%)</div>':'')+'</div>').join('');
+  const worst=res.slice().sort((a,b)=>a.sc-b.sc)[0];
+  const c=el('<div><div class="card" style="border-color:'+RED+'"><h3 style="color:'+RED+'">🔴 Efectividad estimada: '+ov+'% · '+lab+'</h3><div class="r"><span>Formación</span><b style="color:'+RED+'">'+f+'</b></div><div class="r"><span>Creación de juego</span><b style="color:'+RED+'">'+MY.bu+' · '+bs+'%</b></div><div class="r"><span>Enfoque defensivo</span><b style="color:'+RED+'">'+MY.ln+' · '+ls+'%</b></div>'+(worst&&worst.sc<90?'<div class="small" style="margin-top:6px">Lo más flojo: '+worst.pos+' ('+worst.sc+'%). Prueba '+fpn(worst.pos,worst.best)+'.</div>':'<div class="small" style="margin-top:6px">Todos tus roles están bien respaldados.</div>')+'</div><div class="card"><h3 style="color:'+RED+'">Tus roles</h3>'+rows+'</div><div class="card"><h3>Ojo</h3><div class="small">La efectividad mide qué tan respaldado está cada rol por el uso de los pros (60%) y la comunidad (40%) frente al más usado de su posición. No es porcentaje de victorias: un rol poco usado puede funcionar con tus jugadores. Los roles son los que trae FUT.GG para esa formación.</div></div><div class="chips"><button class="btn ghost" id="mo">Mejor versión (pros)</button><button class="btn ghost" id="me">Editar</button></div></div>');
+  add(c);
+  c.querySelector('#me').onclick=()=>go('mis');
+  c.querySelector('#mo').onclick=()=>{MY.sel=null;go('mis')};
+}
+
+function askMode(){go('armar')}
+
+const PD={
+'4-3-1-2':{u:'Comunidad 26% · Pros 44%',lh:60,b:{'Balanceado':[52,53],'Contraataque':[26,34],'Pase corto':[22,13]},l:{'Equilibrado':[61,60],'Elevado':[29,30],'Agresivo':[9,9],'Profundo':[1,1]},
+ DC:[['Advanced Forward','Attack',64,58],['False 9','Attack',18,27],['False 9','Build-Up',10,9],['Poacher','Attack',4,3]],
+ MCO:[['Shadow Striker','Attack',65,72],['Playmaker','Balanced',29,27],['Classic 10','Attack',2,1],['Playmaker','Roaming',2,0]],
+ MC:[['Box-to-Box','Ball-Winning',50,55],['Box-to-Box','Balanced',40,34],['Playmaker','Attack',4,3],['Deep-Lying Playmaker','Build-Up',3,5]],
+ MCD:[['Holding','Defend',68,75],['Deep-Lying Playmaker','Defend',9,6],['Box-to-Box','Balanced',8,8],['Deep-Lying Playmaker','Build-Up',7,6]],
+ LAT:[['Fullback','Balanced',57,55],['Fullback','Defend',33,38],['Fullback','Versatile',4,3],['Wingback','Balanced',2,0]],
+ DFC:[['Defender','Defend',97,98],['Ball-Playing Defender','Defend',2,0],['Stopper','Balanced',1,1]],
+ POR:[['Goalkeeper','Defend',55,52],['Sweeper Keeper','Balanced',29,28],['Ball-Playing Keeper','Build-Up',12,16],['Sweeper Keeper','Build-Up',3,3]]},
+'4-2-1-3':{u:'Comunidad 25% · Pros 16%',lh:60,b:{'Balanceado':[58,56],'Pase corto':[26,21],'Contraataque':[16,23]},l:{'Equilibrado':[65,49],'Elevado':[30,47],'Agresivo':[4,4],'Profundo':[1,0]},
+ DC:[['Advanced Forward','Attack',70,66],['False 9','Attack',12,17],['False 9','Build-Up',7,8],['Poacher','Attack',6,4]],
+ BANDA:[['Inside Forward','Balanced',71,73],['Inside Forward','Attack',13,13],['Inside Forward','Roaming',7,11],['Winger','Balanced',5,2]],
+ MCO:[['Playmaker','Balanced',50,48],['Shadow Striker','Attack',40,43],['Playmaker','Roaming',4,4],['Classic 10','Attack',3,1]],
+ MCD:[['Deep-Lying Playmaker','Build-Up',55,57],['Holding','Defend',22,19],['Deep-Lying Playmaker','Defend',12,13],['Box Crasher','Balanced',6,5]],
+ LAT:[['Fullback','Defend',44,53],['Fullback','Balanced',40,33],['Fullback','Versatile',4,6],['Wingback','Balanced',4,2]],
+ DFC:[['Defender','Defend',94,96],['Ball-Playing Defender','Defend',3,1],['Stopper','Balanced',2,3]],
+ POR:[['Goalkeeper','Defend',64,65],['Sweeper Keeper','Balanced',18,23],['Ball-Playing Keeper','Build-Up',13,9],['Sweeper Keeper','Build-Up',3,2]]},
+'4-4-1-1':{u:'Comunidad 13% · Pros 5%',lh:60,b:{'Balanceado':[64,68],'Pase corto':[28,23],'Contraataque':[8,10]},l:{'Equilibrado':[66,58],'Elevado':[30,23],'Agresivo':[3,19],'Profundo':[2,0]},
+ DC:[['Advanced Forward','Attack',71,79],['False 9','Attack',13,14],['Target Forward','Attack',1,7],['False 9','Build-Up',6,0]],
+ BANDA:[['Inside Forward','Balanced',76,71],['Winger','Balanced',9,18],['Inside Forward','Attack',12,11],['Winger','Attack',2,0]],
+ MCO:[['Shadow Striker','Attack',58,50],['Playmaker','Balanced',34,39],['Classic 10','Attack',3,7],['Playmaker','Roaming',3,4]],
+ MC:[['Box-to-Box','Balanced',41,57],['Box-to-Box','Ball-Winning',22,14],['Holding','Defend',14,11],['Deep-Lying Playmaker','Build-Up',12,11]],
+ LAT:[['Fullback','Defend',46,50],['Fullback','Balanced',44,32],['Fullback','Versatile',4,7],['Falseback','Defend',1,7]],
+ DFC:[['Defender','Defend',95,100],['Ball-Playing Defender','Defend',3,0],['Stopper','Balanced',1,0]],
+ POR:[['Goalkeeper','Defend',60,68],['Sweeper Keeper','Balanced',26,21],['Ball-Playing Keeper','Build-Up',10,11],['Goalkeeper','Balanced',2,0]]},
+'4-1-2-1-2':{u:'Estrecho · Comunidad 9% · Pros 12%',lh:60,b:{'Balanceado':[50,41],'Contraataque':[20,38],'Pase corto':[31,21]},l:{'Equilibrado':[66,52],'Elevado':[25,34],'Agresivo':[6,14],'Profundo':[2,0]},
+ DC:[['Advanced Forward','Attack',64,61],['False 9','Attack',12,20],['False 9','Build-Up',10,12],['Poacher','Attack',7,6]],
+ MCO:[['Shadow Striker','Attack',55,67],['Playmaker','Balanced',36,25],['Classic 10','Attack',5,3],['Playmaker','Roaming',3,1]],
+ MC:[['Box-to-Box','Balanced',50,45],['Box-to-Box','Ball-Winning',28,38],['Playmaker','Attack',8,7],['Deep-Lying Playmaker','Build-Up',6,4]],
+ MCD:[['Holding','Defend',60,65],['Deep-Lying Playmaker','Defend',14,13],['Deep-Lying Playmaker','Build-Up',13,7],['Centre-Half','Defend',3,9]],
+ LAT:[['Fullback','Balanced',49,32],['Fullback','Defend',35,41],['Fullback','Versatile',5,7],['Wingback','Balanced',4,6]],
+ DFC:[['Defender','Defend',94,97],['Ball-Playing Defender','Defend',4,1],['Stopper','Balanced',1,1]],
+ POR:[['Goalkeeper','Defend',67,59],['Ball-Playing Keeper','Build-Up',14,22],['Sweeper Keeper','Balanced',15,14],['Sweeper Keeper','Build-Up',2,3]]},
+'4-4-2':{u:'Comunidad 3% · Pros 4%',lh:57,b:{'Balanceado':[50,52],'Pase corto':[37,30],'Contraataque':[13,19]},l:{'Equilibrado':[68,41],'Elevado':[24,52],'Agresivo':[5,7],'Profundo':[2,0]},
+ DC:[['Advanced Forward','Attack',60,81],['False 9','Build-Up',14,14],['Poacher','Attack',9,0],['False 9','Attack',7,0]],
+ BANDA:[['Inside Forward','Balanced',59,57],['Inside Forward','Attack',12,24],['Winger','Balanced',21,10],['Winger','Attack',4,5]],
+ MC:[['Box-to-Box','Balanced',44,57],['Deep-Lying Playmaker','Build-Up',12,29],['Holding','Defend',15,0],['Box-to-Box','Ball-Winning',14,5]],
+ LAT:[['Fullback','Defend',36,62],['Fullback','Balanced',44,29],['Wingback','Balanced',7,0],['Fullback','Versatile',5,0]],
+ DFC:[['Defender','Defend',90,100],['Ball-Playing Defender','Defend',6,0],['Stopper','Balanced',3,0]],
+ POR:[['Goalkeeper','Defend',61,67],['Sweeper Keeper','Balanced',12,14],['Goalkeeper','Balanced',11,14],['Ball-Playing Keeper','Build-Up',13,5]]}
+};
+Object.assign(PD,{"4-3-3": {"u": "Comunidad 5% · Pros 5%", "lh": 60, "b": {"Balanceado": [57, 61], "Pase corto": [25, 9], "Contraataque": [17, 30]}, "l": {"Equilibrado": [60, 59], "Elevado": [31, 26], "Agresivo": [8, 15], "Profundo": [1, 0]}, "DC": [["False 9", "Attack", 31, 49], ["Advanced Forward", "Attack", 36, 24], ["False 9", "Build-Up", 21, 18], ["Poacher", "Attack", 4, 2]], "BANDA": [["Inside Forward", "Balanced", 68, 84], ["Inside Forward", "Attack", 13, 7], ["Inside Forward", "Roaming", 11, 9], ["Winger", "Balanced", 4, 0]], "MC": [["Box-to-Box", "Balanced", 45, 40], ["Box-to-Box", "Ball-Winning", 28, 36], ["Playmaker", "Attack", 16, 13], ["Deep-Lying Playmaker", "Build-Up", 6, 9]], "MCD": [["Holding", "Defend", 66, 71], ["Deep-Lying Playmaker", "Defend", 13, 13], ["Holding", "Ball-Winning", 7, 9], ["Deep-Lying Playmaker", "Build-Up", 7, 0]], "LAT": [["Fullback", "Balanced", 40, 36], ["Fullback", "Defend", 30, 40], ["Falseback", "Defend", 15, 18], ["Fullback", "Versatile", 5, 4]], "DFC": [["Defender", "Defend", 92, 98], ["Wide Back", "Defend", 3, 0], ["Ball-Playing Defender", "Defend", 3, 0], ["Stopper", "Balanced", 1, 2]], "POR": [["Goalkeeper", "Defend", 53, 49], ["Sweeper Keeper", "Balanced", 26, 29], ["Ball-Playing Keeper", "Build-Up", 16, 11], ["Sweeper Keeper", "Build-Up", 4, 9]]}, "4-3-3 Ataque": {"u": "Comunidad 6% · Pros 2%", "lh": 50, "b": {"Pase corto": [45, 50], "Balanceado": [40, 40], "Contraataque": [16, 10]}, "l": {"Equilibrado": [69, 40], "Elevado": [24, 50], "Agresivo": [4, 10], "Profundo": [4, 0]}, "DC": [["Advanced Forward", "Attack", 70, 43], ["Poacher", "Attack", 13, 29], ["False 9", "Build-Up", 6, 29], ["False 9", "Attack", 5, 0]], "BANDA": [["Inside Forward", "Balanced", 54, 86], ["Inside Forward", "Attack", 19, 14], ["Winger", "Balanced", 13, 0], ["Winger", "Attack", 5, 0]], "MCO": [["Shadow Striker", "Attack", 42, 71], ["Playmaker", "Balanced", 40, 14], ["Box-to-Box", "Balanced", 0, 14], ["Playmaker", "Roaming", 6, 0]], "MC": [["Box-to-Box", "Balanced", 41, 43], ["Deep-Lying Playmaker", "Build-Up", 14, 29], ["Holding", "Defend", 14, 14], ["Box-to-Box", "Ball-Winning", 14, 0]], "LAT": [["Fullback", "Defend", 26, 86], ["Fullback", "Balanced", 50, 14], ["Wingback", "Balanced", 8, 0]], "DFC": [["Defender", "Defend", 82, 100], ["Ball-Playing Defender", "Defend", 10, 0], ["Stopper", "Balanced", 5, 0], ["Wide Back", "Defend", 1, 0]], "POR": [["Goalkeeper", "Defend", 68, 86], ["Ball-Playing Keeper", "Build-Up", 18, 0], ["Sweeper Keeper", "Build-Up", 2, 14], ["Sweeper Keeper", "Balanced", 11, 0]], "w": "Muy pocos pros la usan: sus porcentajes de pros son poco confiables."}, "4-2-3-1": {"u": "Versión con bandas (Wide). Comunidad 4% · Pros 4%", "lh": 60, "b": {"Balanceado": [51, 59], "Pase corto": [35, 24], "Contraataque": [14, 18]}, "l": {"Equilibrado": [66, 59], "Elevado": [28, 35], "Agresivo": [3, 6], "Profundo": [3, 0]}, "DC": [["Advanced Forward", "Attack", 72, 81], ["Poacher", "Attack", 9, 12], ["False 9", "Attack", 6, 0]], "BANDA": [["Inside Forward", "Balanced", 60, 62], ["Inside Forward", "Attack", 21, 12], ["Winger", "Balanced", 13, 19], ["Winger", "Attack", 3, 6]], "MCO": [["Shadow Striker", "Attack", 39, 56], ["Playmaker", "Balanced", 44, 44], ["Playmaker", "Roaming", 7, 0], ["Classic 10", "Attack", 4, 0]], "MCD": [["Holding", "Defend", 30, 38], ["Deep-Lying Playmaker", "Build-Up", 37, 31], ["Deep-Lying Playmaker", "Defend", 13, 12], ["Holding", "Ball-Winning", 4, 12]], "LAT": [["Fullback", "Defend", 39, 50], ["Fullback", "Balanced", 40, 38], ["Wingback", "Balanced", 7, 6], ["Falseback", "Defend", 2, 6]], "DFC": [["Defender", "Defend", 89, 94], ["Ball-Playing Defender", "Defend", 7, 0], ["Stopper", "Balanced", 3, 6]], "POR": [["Goalkeeper", "Defend", 65, 69], ["Ball-Playing Keeper", "Build-Up", 18, 19], ["Sweeper Keeper", "Balanced", 13, 6], ["Sweeper Keeper", "Build-Up", 2, 6]]}, "4-1-4-1": {"u": "Comunidad <1% · Pros sin datos", "lh": 58, "b": {"Balanceado": [48, 48], "Pase corto": [38, 38], "Contraataque": [14, 14]}, "l": {"Equilibrado": [64, 64], "Elevado": [28, 28], "Profundo": [4, 4], "Agresivo": [3, 3]}, "DC": [["Advanced Forward", "Attack", 56, 56], ["Poacher", "Attack", 11, 11], ["False 9", "Build-Up", 10, 10], ["False 9", "Attack", 10, 10]], "BANDA": [["Inside Forward", "Balanced", 48, 48], ["Inside Forward", "Attack", 23, 23], ["Winger", "Balanced", 17, 17], ["Winger", "Attack", 4, 4]], "MC": [["Box-to-Box", "Balanced", 46, 46], ["Playmaker", "Attack", 17, 17], ["Box-to-Box", "Ball-Winning", 14, 14], ["Deep-Lying Playmaker", "Build-Up", 9, 9]], "MCD": [["Holding", "Defend", 48, 48], ["Deep-Lying Playmaker", "Defend", 16, 16], ["Deep-Lying Playmaker", "Build-Up", 14, 14], ["Holding", "Ball-Winning", 7, 7]], "LAT": [["Fullback", "Balanced", 42, 42], ["Fullback", "Defend", 29, 29], ["Wingback", "Balanced", 8, 8], ["Fullback", "Versatile", 5, 5]], "DFC": [["Defender", "Defend", 83, 83], ["Ball-Playing Defender", "Defend", 11, 11], ["Stopper", "Balanced", 3, 3], ["Defender", "Balanced", 1, 1]], "POR": [["Goalkeeper", "Defend", 64, 64], ["Ball-Playing Keeper", "Build-Up", 20, 20], ["Sweeper Keeper", "Balanced", 11, 11], ["Goalkeeper", "Balanced", 3, 3]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad."}, "4-3-2-1": {"u": "Comunidad <1% · Pros 1%", "lh": 60, "b": {"Pase corto": [36, 67], "Balanceado": [49, 33], "Contraataque": [15, 0]}, "l": {"Equilibrado": [59, 50], "Elevado": [31, 33], "Agresivo": [7, 17], "Profundo": [3, 0]}, "DC": [["Advanced Forward", "Attack", 66, 80], ["Advanced Forward", "Versatile", 1, 20], ["False 9", "Build-Up", 10, 0], ["Poacher", "Attack", 10, 0]], "MCO": [["Shadow Striker", "Attack", 69, 80], ["Playmaker", "Balanced", 19, 20], ["Classic 10", "Attack", 4, 0], ["Playmaker", "Roaming", 3, 0]], "MC": [["Box-to-Box", "Balanced", 49, 60], ["Box-to-Box", "Ball-Winning", 17, 20], ["Playmaker", "Roaming", 3, 20], ["Playmaker", "Attack", 14, 0]], "MCD": [["Holding", "Defend", 47, 40], ["Box-to-Box", "Balanced", 12, 20], ["Deep-Lying Playmaker", "Build-Up", 11, 20], ["Playmaker", "Attack", 5, 20]], "LAT": [["Fullback", "Balanced", 51, 60], ["Fullback", "Defend", 31, 40], ["Wingback", "Balanced", 7, 0], ["Fullback", "Versatile", 4, 0]], "DFC": [["Defender", "Defend", 92, 100], ["Ball-Playing Defender", "Defend", 5, 0], ["Stopper", "Balanced", 1, 0], ["Defender", "Balanced", 1, 0]], "POR": [["Goalkeeper", "Defend", 69, 80], ["Ball-Playing Keeper", "Build-Up", 16, 20], ["Sweeper Keeper", "Balanced", 11, 0], ["Goalkeeper", "Balanced", 2, 0]], "w": "Muy pocos pros la usan: sus porcentajes de pros son poco confiables."}, "4-2-2-2": {"u": "Comunidad <1% · Pros <1%", "lh": 59, "b": {"Balanceado": [44, 67], "Contraataque": [20, 33], "Pase corto": [36, 0]}, "l": {"Equilibrado": [62, 67], "Elevado": [27, 33], "Agresivo": [8, 0], "Profundo": [4, 0]}, "DC": [["Advanced Forward", "Attack", 57, 67], ["False 9", "Attack", 9, 33], ["False 9", "Build-Up", 14, 0], ["Poacher", "Attack", 12, 0]], "MCO": [["Playmaker", "Balanced", 34, 67], ["Playmaker", "Roaming", 11, 33], ["Shadow Striker", "Attack", 31, 0], ["Half-Winger", "Balanced", 9, 0]], "MCD": [["Deep-Lying Playmaker", "Build-Up", 28, 67], ["Holding", "Defend", 38, 0], ["Box Crasher", "Balanced", 9, 33], ["Deep-Lying Playmaker", "Defend", 13, 0]], "LAT": [["Fullback", "Balanced", 43, 100], ["Fullback", "Defend", 31, 0], ["Fullback", "Versatile", 7, 0], ["Wingback", "Balanced", 6, 0]], "DFC": [["Defender", "Defend", 89, 100], ["Ball-Playing Defender", "Defend", 6, 0], ["Stopper", "Balanced", 2, 0], ["Defender", "Balanced", 1, 0]], "POR": [["Goalkeeper", "Defend", 69, 100], ["Ball-Playing Keeper", "Build-Up", 15, 0], ["Sweeper Keeper", "Balanced", 11, 0], ["Goalkeeper", "Balanced", 3, 0]], "w": "Muy pocos pros la usan: sus porcentajes de pros son poco confiables."}, "4-2-4": {"u": "Comunidad <1% · Pros <1%", "lh": 55, "b": {"Pase corto": [38, 33], "Balanceado": [40, 67], "Contraataque": [22, 0]}, "l": {"Equilibrado": [61, 67], "Elevado": [24, 33], "Agresivo": [9, 0], "Profundo": [6, 0]}, "DC": [["Advanced Forward", "Attack", 59, 100], ["False 9", "Build-Up", 14, 0], ["Poacher", "Attack", 12, 0], ["False 9", "Attack", 7, 0]], "BANDA": [["Inside Forward", "Balanced", 40, 100], ["Winger", "Balanced", 21, 0], ["Inside Forward", "Attack", 17, 0], ["Winger", "Attack", 9, 0]], "MC": [["Box-to-Box", "Balanced", 41, 100], ["Holding", "Defend", 15, 0], ["Box-to-Box", "Ball-Winning", 11, 0], ["Deep-Lying Playmaker", "Build-Up", 11, 0]], "LAT": [["Fullback", "Defend", 25, 100], ["Fullback", "Balanced", 48, 0], ["Wingback", "Balanced", 6, 0]], "DFC": [["Defender", "Defend", 82, 100], ["Ball-Playing Defender", "Defend", 10, 0], ["Stopper", "Balanced", 4, 0]], "POR": [["Goalkeeper", "Defend", 71, 100], ["Ball-Playing Keeper", "Build-Up", 17, 0], ["Sweeper Keeper", "Balanced", 7, 0], ["Goalkeeper", "Balanced", 3, 0]], "w": "Muy pocos pros la usan: sus porcentajes de pros son poco confiables."}, "4-1-3-2": {"u": "Comunidad <1% · Pros sin datos", "lh": 50, "b": {"Balanceado": [43, 43], "Pase corto": [40, 40], "Contraataque": [17, 17]}, "l": {"Equilibrado": [67, 67], "Elevado": [23, 23], "Profundo": [5, 5], "Agresivo": [4, 4]}, "DC": [["Advanced Forward", "Attack", 53, 53], ["Poacher", "Attack", 16, 16], ["False 9", "Build-Up", 14, 14], ["False 9", "Attack", 8, 8]], "MC": [["Box-to-Box", "Balanced", 40, 40], ["Playmaker", "Attack", 34, 34], ["Box-to-Box", "Ball-Winning", 9, 9], ["Playmaker", "Roaming", 7, 7]], "MCD": [["Holding", "Defend", 51, 51], ["Deep-Lying Playmaker", "Build-Up", 16, 16], ["Deep-Lying Playmaker", "Defend", 13, 13], ["Holding", "Ball-Winning", 7, 7]], "LAT": [["Fullback", "Balanced", 43, 43], ["Fullback", "Defend", 31, 31], ["Wingback", "Balanced", 7, 7]], "DFC": [["Defender", "Defend", 85, 85], ["Ball-Playing Defender", "Defend", 8, 8], ["Stopper", "Balanced", 3, 3], ["Wide Back", "Defend", 1, 1]], "POR": [["Goalkeeper", "Defend", 70, 70], ["Ball-Playing Keeper", "Build-Up", 16, 16], ["Sweeper Keeper", "Balanced", 9, 9], ["Goalkeeper", "Balanced", 3, 3]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad. Algunas posiciones son aproximadas porque la formación del juego no coincide exacto con la de FUT.GG.", "alias": {"MCO": "MC"}}, "4-5-1": {"u": "Versión Attack. Comunidad <1% · Pros sin datos", "lh": 50, "b": {"Pase corto": [48, 48], "Balanceado": [35, 35], "Contraataque": [17, 17]}, "l": {"Equilibrado": [66, 66], "Elevado": [21, 21], "Profundo": [6, 6], "Agresivo": [6, 6]}, "DC": [["Advanced Forward", "Attack", 63, 63], ["Poacher", "Attack", 15, 15], ["False 9", "Build-Up", 7, 7], ["False 9", "Attack", 4, 4]], "BANDA": [["Inside Forward", "Balanced", 33, 33], ["Winger", "Balanced", 31, 31], ["Inside Forward", "Attack", 16, 16], ["Winger", "Attack", 9, 9]], "MCO": [["Shadow Striker", "Attack", 40, 40], ["Playmaker", "Balanced", 39, 39], ["Playmaker", "Roaming", 7, 7], ["Playmaker", "Build-Up", 6, 6]], "MC": [["Box-to-Box", "Balanced", 35, 35], ["Holding", "Defend", 23, 23], ["Deep-Lying Playmaker", "Build-Up", 13, 13], ["Box-to-Box", "Ball-Winning", 10, 10]], "LAT": [["Fullback", "Balanced", 46, 46], ["Fullback", "Defend", 19, 19], ["Wingback", "Balanced", 7, 7]], "DFC": [["Defender", "Defend", 77, 77], ["Ball-Playing Defender", "Defend", 13, 13], ["Stopper", "Balanced", 4, 4], ["Defender", "Balanced", 2, 2]], "POR": [["Goalkeeper", "Defend", 67, 67], ["Ball-Playing Keeper", "Build-Up", 19, 19], ["Sweeper Keeper", "Balanced", 10, 10], ["Goalkeeper", "Balanced", 3, 3]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad. Algunas posiciones son aproximadas porque la formación del juego no coincide exacto con la de FUT.GG."}, "3-5-2": {"u": "Comunidad <1% · Pros sin datos", "lh": 55, "b": {"Balanceado": [44, 44], "Pase corto": [34, 34], "Contraataque": [22, 22]}, "l": {"Equilibrado": [61, 61], "Elevado": [26, 26], "Agresivo": [8, 8], "Profundo": [5, 5]}, "DC": [["Advanced Forward", "Attack", 49, 49], ["False 9", "Attack", 17, 17], ["Poacher", "Attack", 11, 11], ["False 9", "Build-Up", 10, 10]], "BANDA": [["Winger", "Balanced", 29, 29], ["Inside Forward", "Balanced", 22, 22], ["Wide Midfielder", "Defend", 11, 11]], "MCO": [["Shadow Striker", "Attack", 38, 38], ["Playmaker", "Balanced", 38, 38], ["Classic 10", "Attack", 8, 8], ["Playmaker", "Roaming", 6, 6]], "MCD": [["Holding", "Defend", 33, 33], ["Deep-Lying Playmaker", "Build-Up", 24, 24], ["Deep-Lying Playmaker", "Defend", 15, 15], ["Box Crasher", "Balanced", 12, 12]], "DFC": [["Defender", "Defend", 63, 63], ["Wide Back", "Defend", 13, 13], ["Ball-Playing Defender", "Defend", 10, 10], ["Defender", "Balanced", 3, 3]], "POR": [["Goalkeeper", "Defend", 60, 60], ["Ball-Playing Keeper", "Build-Up", 23, 23], ["Sweeper Keeper", "Balanced", 11, 11], ["Goalkeeper", "Balanced", 3, 3]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad. Algunas posiciones son aproximadas porque la formación del juego no coincide exacto con la de FUT.GG.", "alias": {"MC": "MCD"}}, "3-4-3": {"u": "Comunidad <1% · Pros sin datos", "lh": 50, "b": {"Pase corto": [48, 48], "Balanceado": [33, 33], "Contraataque": [19, 19]}, "l": {"Equilibrado": [60, 60], "Elevado": [22, 22], "Profundo": [10, 10], "Agresivo": [7, 7]}, "DC": [["Advanced Forward", "Attack", 63, 63], ["Poacher", "Attack", 16, 16], ["False 9", "Build-Up", 8, 8], ["False 9", "Attack", 6, 6]], "BANDA": [["Winger", "Balanced", 35, 35], ["Wide Midfielder", "Defend", 10, 10], ["Inside Forward", "Balanced", 12, 12]], "EXT": [["Inside Forward", "Balanced", 37, 37], ["Inside Forward", "Attack", 29, 29], ["Inside Forward", "Roaming", 11, 11], ["Winger", "Balanced", 8, 8]], "MC": [["Box-to-Box", "Balanced", 34, 34], ["Holding", "Defend", 17, 17], ["Deep-Lying Playmaker", "Build-Up", 13, 13], ["Playmaker", "Attack", 13, 13]], "DFC": [["Defender", "Defend", 63, 63], ["Ball-Playing Defender", "Defend", 17, 17], ["Wide Back", "Defend", 11, 11]], "POR": [["Goalkeeper", "Defend", 65, 65], ["Ball-Playing Keeper", "Build-Up", 20, 20], ["Goalkeeper", "Balanced", 7, 7], ["Sweeper Keeper", "Balanced", 6, 6]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad."}, "5-3-2": {"u": "Comunidad <1% · Pros 1%", "lh": 60, "b": {"Balanceado": [43, 43], "Contraataque": [27, 43], "Pase corto": [30, 14]}, "l": {"Equilibrado": [59, 14], "Agresivo": [13, 57], "Elevado": [20, 29], "Profundo": [8, 0]}, "DC": [["Advanced Forward", "Attack", 40, 33], ["False 9", "Attack", 20, 17], ["False 9", "Build-Up", 10, 33], ["Poacher", "Attack", 10, 17]], "MC": [["Box-to-Box", "Balanced", 39, 50], ["Playmaker", "Attack", 10, 33], ["Box-to-Box", "Ball-Winning", 21, 0], ["Deep-Lying Playmaker", "Build-Up", 18, 0]], "LAT": [["Attacking Wingback", "Attack", 16, 33], ["Wingback", "Balanced", 10, 33], ["Inverted Wingback", "Build-Up", 18, 0]], "DFC": [["Defender", "Defend", 71, 100], ["Defender", "Balanced", 10, 0], ["Ball-Playing Defender", "Defend", 7, 0], ["Wide Back", "Defend", 6, 0]], "POR": [["Goalkeeper", "Defend", 64, 67], ["Ball-Playing Keeper", "Build-Up", 18, 0], ["Sweeper Keeper", "Balanced", 12, 17], ["Goalkeeper", "Balanced", 2, 17]], "w": "Muy pocos pros la usan: sus porcentajes de pros son poco confiables. Algunas posiciones son aproximadas porque la formación del juego no coincide exacto con la de FUT.GG."}, "5-4-1": {"u": "Comunidad <1% · Pros sin datos", "lh": 50, "b": {"Contraataque": [35, 35], "Balanceado": [33, 33], "Pase corto": [33, 33]}, "l": {"Equilibrado": [66, 66], "Elevado": [15, 15], "Profundo": [12, 12], "Agresivo": [7, 7]}, "DC": [["Advanced Forward", "Attack", 66, 66], ["Poacher", "Attack", 19, 19], ["Target Forward", "Attack", 4, 4], ["False 9", "Attack", 4, 4]], "BANDA": [["Inside Forward", "Balanced", 33, 33], ["Inside Forward", "Attack", 21, 21], ["Wide Playmaker", "Build-Up", 18, 18], ["Winger", "Balanced", 16, 16]], "MC": [["Box-to-Box", "Balanced", 37, 37], ["Holding", "Defend", 18, 18], ["Deep-Lying Playmaker", "Build-Up", 13, 13], ["Box-to-Box", "Ball-Winning", 12, 12]], "LAT": [["Fullback", "Balanced", 24, 24], ["Wingback", "Balanced", 13, 13], ["Fullback", "Defend", 9, 9]], "DFC": [["Defender", "Defend", 78, 78], ["Ball-Playing Defender", "Defend", 7, 7], ["Stopper", "Balanced", 6, 6], ["Wide Back", "Defend", 4, 4]], "POR": [["Goalkeeper", "Defend", 60, 60], ["Sweeper Keeper", "Balanced", 21, 21], ["Ball-Playing Keeper", "Build-Up", 16, 16], ["Goalkeeper", "Balanced", 3, 3]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad."}, "3-4-1-2": {"u": "Comunidad <1% · Pros <1%", "lh": 50, "b": {"Balanceado": [31, 67], "Contraataque": [23, 33], "Pase corto": [47, 0]}, "l": {"Equilibrado": [63, 100], "Elevado": [23, 0], "Agresivo": [7, 0], "Profundo": [6, 0]}, "DC": [["Advanced Forward", "Attack", 54, 100], ["Poacher", "Attack", 15, 0], ["False 9", "Build-Up", 11, 0], ["False 9", "Attack", 9, 0]], "BANDA": [["Inside Forward", "Balanced", 22, 100], ["Winger", "Balanced", 38, 0], ["Inside Forward", "Attack", 11, 0]], "MCO": [["Shadow Striker", "Attack", 45, 50], ["Playmaker", "Balanced", 37, 50], ["Playmaker", "Roaming", 7, 0], ["Classic 10", "Attack", 5, 0]], "MC": [["Box-to-Box", "Balanced", 35, 50], ["Holding", "Defend", 20, 50], ["Box-to-Box", "Ball-Winning", 13, 0], ["Deep-Lying Playmaker", "Build-Up", 12, 0]], "DFC": [["Defender", "Defend", 58, 100], ["Ball-Playing Defender", "Defend", 14, 0], ["Wide Back", "Defend", 9, 0]], "POR": [["Goalkeeper", "Defend", 61, 100], ["Ball-Playing Keeper", "Build-Up", 23, 0], ["Sweeper Keeper", "Balanced", 10, 0], ["Sweeper Keeper", "Build-Up", 4, 0]], "w": "Muy pocos pros la usan: sus porcentajes de pros son poco confiables."}, "3-4-2-1": {"u": "Comunidad <1% · Pros sin datos", "lh": 51, "b": {"Balanceado": [44, 44], "Pase corto": [37, 37], "Contraataque": [19, 19]}, "l": {"Equilibrado": [58, 58], "Elevado": [24, 24], "Agresivo": [10, 10], "Profundo": [8, 8]}, "DC": [["Advanced Forward", "Attack", 58, 58], ["Poacher", "Attack", 10, 10], ["False 9", "Build-Up", 10, 10], ["Target Forward", "Attack", 8, 8]], "BANDA": [["Winger", "Balanced", 36, 36], ["Inside Forward", "Balanced", 16, 16], ["Wide Midfielder", "Defend", 9, 9]], "MCO": [["Shadow Striker", "Attack", 41, 41], ["Playmaker", "Balanced", 34, 34], ["Playmaker", "Build-Up", 6, 6], ["Playmaker", "Roaming", 6, 6]], "MC": [["Box-to-Box", "Balanced", 32, 32], ["Holding", "Defend", 19, 19], ["Deep-Lying Playmaker", "Build-Up", 16, 16], ["Box-to-Box", "Ball-Winning", 13, 13]], "DFC": [["Defender", "Defend", 66, 66], ["Wide Back", "Defend", 10, 10], ["Ball-Playing Defender", "Defend", 8, 8]], "POR": [["Goalkeeper", "Defend", 55, 55], ["Ball-Playing Keeper", "Build-Up", 26, 26], ["Sweeper Keeper", "Balanced", 12, 12], ["Sweeper Keeper", "Build-Up", 4, 4]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad."}, "3-1-4-2": {"u": "Comunidad 0% · Pros sin datos", "lh": 60, "b": {"Pase corto": [42, 42], "Balanceado": [34, 34], "Contraataque": [25, 25]}, "l": {"Equilibrado": [61, 61], "Elevado": [23, 23], "Agresivo": [14, 14], "Profundo": [3, 3]}, "DC": [["Advanced Forward", "Attack", 46, 46], ["False 9", "Build-Up", 16, 16], ["Poacher", "Attack", 14, 14], ["False 9", "Attack", 9, 9]], "BANDA": [["Winger", "Balanced", 34, 34], ["Inside Forward", "Balanced", 23, 23], ["Inside Forward", "Attack", 18, 18]], "MC": [["Box-to-Box", "Balanced", 37, 37], ["Box-to-Box", "Ball-Winning", 25, 25], ["Deep-Lying Playmaker", "Build-Up", 11, 11], ["Playmaker", "Roaming", 9, 9]], "MCD": [["Holding", "Defend", 28, 28], ["Deep-Lying Playmaker", "Defend", 15, 15], ["Deep-Lying Playmaker", "Build-Up", 14, 14], ["Holding", "Ball-Winning", 12, 12]], "DFC": [["Defender", "Defend", 59, 59], ["Ball-Playing Defender", "Defend", 15, 15], ["Wide Back", "Defend", 13, 13], ["Stopper", "Balanced", 4, 4]], "POR": [["Goalkeeper", "Defend", 62, 62], ["Ball-Playing Keeper", "Build-Up", 24, 24], ["Sweeper Keeper", "Build-Up", 7, 7], ["Sweeper Keeper", "Balanced", 3, 3]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad."}, "5-2-3": {"u": "Comunidad <1% · Pros sin datos", "lh": 50, "b": {"Pase corto": [36, 36], "Balanceado": [35, 35], "Contraataque": [29, 29]}, "l": {"Equilibrado": [68, 68], "Elevado": [18, 18], "Profundo": [8, 8], "Agresivo": [6, 6]}, "DC": [["Advanced Forward", "Attack", 52, 52], ["Poacher", "Attack", 18, 18], ["False 9", "Build-Up", 6, 6]], "BANDA": [["Inside Forward", "Balanced", 35, 35], ["Inside Forward", "Attack", 28, 28], ["Winger", "Balanced", 15, 15], ["Inside Forward", "Roaming", 9, 9]], "MC": [["Box-to-Box", "Balanced", 34, 34], ["Deep-Lying Playmaker", "Build-Up", 16, 16], ["Box-to-Box", "Ball-Winning", 12, 12], ["Holding", "Defend", 11, 11]], "LAT": [["Fullback", "Balanced", 20, 20], ["Fullback", "Defend", 15, 15], ["Attacking Wingback", "Attack", 10, 10]], "DFC": [["Defender", "Defend", 70, 70], ["Ball-Playing Defender", "Defend", 15, 15], ["Wide Back", "Defend", 5, 5], ["Stopper", "Balanced", 5, 5]], "POR": [["Goalkeeper", "Defend", 62, 62], ["Ball-Playing Keeper", "Build-Up", 20, 20], ["Sweeper Keeper", "Balanced", 12, 12], ["Goalkeeper", "Balanced", 4, 4]], "w": "Sin datos de pros en FUT.GG: aquí \"pros\" = comunidad."}});
+const PPOS=[['DC','Delantero (DC)'],['BANDA','Banda / Extremo'],['EXT','Extremos (EI/ED)'],['MCO','Mediapunta (MCO)'],['MC','Mediocentro (MC)'],['MCD','Pivote (MCD)'],['LAT','Laterales (LI/LD)'],['DFC','Centrales (DFC)'],['POR','Portero (POR)']];
+const PPREF={DC:'DC',BANDA:'MD',MCO:'MCO',MC:'MC',MCD:'MCD',LAT:'LD',DFC:'DFC',POR:'POR'};
+const RANGE={'Profundo':'1–30','Equilibrado':'31–60','Elevado':'61–90','Agresivo':'91–100'};
+let PS={f:'4-2-1-3',p:'DC'};
+function pBar(c,p){return '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><span class="small" style="width:70px;color:#4cc9ff">Pros</span><div class="bar" style="flex:1;margin:0"><i style="width:'+p+'%;background:#4cc9ff"></i></div><b style="width:38px;text-align:right;color:#4cc9ff">'+p+'%</b></div><div style="display:flex;align-items:center;gap:6px;margin:2px 0"><span class="small" style="width:70px;color:#ffb347">Comunidad</span><div class="bar" style="flex:1;margin:0"><i style="width:'+c+'%;background:#ffb347"></i></div><b style="width:38px;text-align:right;color:#ffb347">'+c+'%</b></div>'}
+function pRows(a,fn){const m=Math.max(...a.map(x=>x[1]));return a.map(x=>'<div class="pl"><div><b'+(x[1]===m&&m>0?' style="color:#35a0ff"':'')+'>'+(x[1]===m&&m>0?'⭐ ':'')+fn(x)+'</b></div>'+pBar(x[2],x[1])+'</div>').join('')}
+function renderPct(){
+  const root=document.getElementById('pct'),d=PD[PS.f];
+  const fb=Object.keys(PD).filter(f=>FORM[f]).map(f=>'<button class="chip'+(f===PS.f?' rec':'')+'" data-f="'+f+'">'+f+'</button>').join('');
+  const pb=PPOS.filter(p=>d[p[0]]).map(p=>'<button class="chip'+(p[0]===PS.p?' rec':'')+'" data-p="'+p[0]+'">'+p[1]+'</button>').join('');
+  if(!d[PS.p])PS.p='DC';
+  const ro=d[PS.p].map(r=>[r[0]+r[1],r[3],r[2],r]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+  const rows=pRows(ro.map(x=>[x[3],x[1],x[2]]),x=>{const r=rn({role:EN_ES[x[0][0]]||x[0][0],focus:FEN[x[0][1]]||x[0][1]},PPREF[PS.p]);return r[0]+' · '+r[1]+' <span class="small">('+x[0][0]+' · '+x[0][1]+')</span>'});
+  const bu=Object.keys(d.b).map(k=>[k,d.b[k][1],d.b[k][0]]).sort((a,b)=>b[1]-a[1]);
+  const ln=Object.keys(d.l).map(k=>[k,d.l[k][1],d.l[k][0]]).sort((a,b)=>b[1]-a[1]);
+  root.innerHTML='<div class="card"><h3>Porcentajes de uso · FUT.GG FC 27</h3><div class="small">Qué usan los pros y la comunidad. Elige formación y posición.</div><div class="lb">Formación</div><div class="chips">'+fb+'</div><div class="small">'+d.u+'</div>'+(d.w?'<div class="small" style="color:#ffb347">⚠ '+d.w+'</div>':'')+'</div>'+
+   '<div class="card"><h3>Estilo de creación de juego</h3>'+pRows(bu,x=>x[0])+'<div class="small">Más alto = más pros lo usan.</div></div>'+
+   '<div class="card"><h3>Enfoque defensivo</h3>'+pRows(ln,x=>x[0]+' <span class="small">('+RANGE[x[0]]+')</span>')+'<div class="small">Altura de línea más usada: '+d.lh+'.</div></div>'+
+   '<div class="card"><h3>Mejor rol por posición</h3><div class="chips">'+pb+'</div>'+rows+'<div class="small">Fuente: FUT.GG, página de cada formación (datos al '+'27 nov 2026). Nombres en español de México según EA (FC 25); no pude confirmar en FC 27: '+UNV+'.</div></div>';
+  root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{PS.f=b.dataset.f;renderPct()});
+  root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{PS.p=b.dataset.p;renderPct()});
+}
+function setTab(t){document.querySelectorAll('#tabs .tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function showTab(t){const P_={chat:'chat',pct:'pct',sav:'sav'};['chat','pct','sav'].forEach(id=>{document.getElementById(id).style.display=id===(t==='chat'?'chat':t)?'':'none'});setTab(t==='chat'?'armar':t);if(t==='pct')renderPct();if(t==='sav')renderSaved()}
+function go(t){if(t==='pct'||t==='sav'){showTab(t);return}showTab('chat');setTab(t);chat.innerHTML='';if(t==='armar')showBuilder();else if(t==='bud')askBudget();else if(t==='guia')showGuide();else if(t==='adv')askAnalyst();else if(t==='top')showTop();else if(t==='mis')showMine()}
+
+const SPK={'MC\u200b':'MCD',POR:'POR',LI:'LAT',LD:'LAT',CAI:'LAT',CAD:'LAT',DFC:'DFC',MCD:'MCD',MC:'MC',MCO:'MCO',MI:'BANDA',MD:'BANDA',EI:'BANDA',ED:'BANDA',DC:'DC'};
+const W=(r)=>0.6*r[3]+0.4*r[2];
+function SPK2(pos,d){let k=SPK[pos];if((pos==='EI'||pos==='ED')&&d.EXT)k='EXT';else if(pos==='EI'||pos==='ED')k='BANDA';if((pos==='CAI'||pos==='CAD')&&!d.LAT)k='BANDA';if(d.alias&&d.alias[k]&&!d[k])k=d.alias[k];if(d.alias&&d.alias[k]&&k==='MCO'&&!d.MCO)k=d.alias[k];if(!d[k]&&k==='BANDA'&&d.MCO)k='MCO';if(!d[k]&&k==='MCO'&&d.MC)k='MC';return k}
+const CP='#4cc9ff',CC='#ffb347',CB_='#35a0ff';
+
+const STY={
+pos:{n:'Posesión',d:'Pases cortos, línea alta y un mediocampo que reparte el balón.',build:'Pase corto',line:'Elevado',lh:62,pref:(k,n)=>({LAT:[['Fullback','Versatile'],['Fullback','Balanced']],DFC:[['Ball-Playing Defender','Defend'],['Defender','Defend']],POR:[['Ball-Playing Keeper','Build-Up'],['Sweeper Keeper','Balanced']],MCD:n===1?[['Deep-Lying Playmaker','Build-Up'],['Deep-Lying Playmaker','Defend']]:[['Holding','Defend']],MC:n===1?[['Playmaker','Balanced'],['Deep-Lying Playmaker','Build-Up']]:[['Box-to-Box','Balanced']],MCO:[['Playmaker','Balanced'],['Classic 10','Attack']],BANDA:[['Inside Forward','Balanced'],['Winger','Balanced']],EXT:[['Inside Forward','Balanced']],DC:[['False 9','Build-Up'],['Advanced Forward','Attack']]})[k]||[]},
+ban:{n:'Bandas',d:'Laterales y extremos que abren la cancha; el centro se mantiene ordenado.',build:'Balanceado',line:'Elevado',lh:62,pref:(k,n)=>({LAT:[['Wingback','Attack'],['Wingback','Balanced']],DFC:[['Defender','Defend']],POR:[['Sweeper Keeper','Balanced']],MCD:[['Holding','Defend']],MC:[['Box-to-Box','Balanced'],['Playmaker','Attack']],MCO:[['Shadow Striker','Attack']],BANDA:[['Winger','Attack'],['Inside Forward','Attack']],EXT:[['Winger','Attack'],['Inside Forward','Attack']],DC:[['Advanced Forward','Attack']]})[k]||[]},
+con:{n:'Contraataque',d:'Línea media-baja, recuperar y salir rápido con atacantes veloces.',build:'Contraataque',line:'Equilibrado',lh:45,pref:(k,n)=>({LAT:[['Fullback','Defend'],['Fullback','Balanced']],DFC:[['Defender','Defend']],POR:[['Goalkeeper','Defend']],MCD:[['Holding','Defend']],MC:[['Box-to-Box','Ball-Winning'],['Box-to-Box','Balanced']],MCO:[['Shadow Striker','Attack']],BANDA:[['Winger','Attack'],['Inside Forward','Attack']],EXT:[['Winger','Attack'],['Inside Forward','Attack']],DC:[['Advanced Forward','Attack'],['Poacher','Attack']]})[k]||[]},
+pre:{n:'Presión alta',d:'Línea alta para recuperar cerca del área rival; pide defensas rápidos.',build:'Balanceado',line:'Elevado',lh:80,pref:(k,n)=>({LAT:[['Wingback','Balanced'],['Fullback','Balanced']],DFC:[['Stopper','Balanced'],['Defender','Defend']],POR:[['Sweeper Keeper','Balanced']],MCD:[['Holding','Defend']],MC:[['Box-to-Box','Ball-Winning'],['Box-to-Box','Balanced']],MCO:[['Shadow Striker','Attack']],BANDA:[['Winger','Attack'],['Inside Forward','Attack']],EXT:[['Inside Forward','Attack']],DC:[['Advanced Forward','Attack']]})[k]||[]},
+blo:{n:'Defender y salir',d:'Línea más baja y roles de contención; sales con pocos pases.',build:'Contraataque',line:'Equilibrado',lh:40,pref:(k,n)=>({LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],POR:[['Goalkeeper','Defend']],MCD:[['Holding','Defend']],MC:[['Holding','Defend'],['Box-to-Box','Balanced']],MCO:[['Playmaker','Balanced']],BANDA:[['Wide Midfielder','Defend'],['Winger','Balanced']],EXT:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]})[k]||[]}};
+const RIV=[['ban','Ataca por las bandas','blo','Cierra las bandas: laterales en Defender y extremos que bajan. Si te centran mucho, deja un central más lento y alto.'],['cen','Juega por el centro','pre','Presiona el medio: pivotes en Contención y línea alta para cortar los pases interiores.'],['pel','Pelotazos y contras','blo','Línea media-baja (40-50) y centrales rápidos; evita laterales que suban a la vez.'],['pre','Presiona alto','con','Sal con pocos pases y busca a tus delanteros rápidos; contraataque rinde contra presión.'],['enc','Se encierra atrás','pos','Posesión, línea alta y mediocampo que reparte; cambia de lado para abrir huecos.']];
+function fscore(f,st){const ST=STY[st],d=PD[f];let sc=(d.b[ST.build]?d.b[ST.build][1]:0)+(d.l[ST.line]?d.l[ST.line][1]:0);const cnt={};
+  FORM[f].forEach(([pos])=>{const key=SPK2(pos,d),list=d[key];if(!list)return;cnt[key]=(cnt[key]||0)+1;let best=0;for(const pr of ST.pref(key,cnt[key])){const m=list.find(r=>r[0]===pr[0]&&r[1]===pr[1]);if(m){best=m[3];break}}sc+=best/4});return sc}
+function styleForm(st){const us=f=>{const m=(PD[f].u||'').match(/Pros (\d+)%/);return m?+m[1]:0};
+  const solid=Object.keys(PD).filter(f=>FORM[f]&&!PD[f].np&&us(f)>=5);return solid.slice().sort((a,b)=>fscore(b,st)-fscore(a,st))[0]}
+function botPlan(f,bs){
+  const ST=bs&&STY[bs],d=PD[f],sl=FORM[f],why=[];
+  const top=o=>Object.keys(o).map(k=>[k,o[k][1],o[k][0]]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+  const B=top(d.b),L=top(d.l);
+  let build=B[0][0],line=L[0][0];
+  if(ST){if(d.b[ST.build])build=ST.build;if(d.l[ST.line])line=ST.line;why.push('Estilo '+ST.n+': '+ST.d);
+    why.push('Creación de juego: '+build+' (mi elección para este estilo; los pros usan '+d.b[build][1]+'% y la comunidad '+d.b[build][0]+'%; lo más usado es '+B[0][0]+' '+B[0][1]+'%).');
+    why.push('Enfoque defensivo: '+line+' (los pros usan '+d.l[line][1]+'%; lo más usado es '+L[0][0]+' '+L[0][1]+'%).')}else{
+  why.push('Creación de juego: '+build+', igual que los pros ('+B[0][1]+'%, comunidad '+B[0][2]+'%).');
+  why.push('Enfoque defensivo: '+line+', igual que los pros ('+L[0][1]+'%, comunidad '+L[0][2]+'%).'+(L[1]&&L[0][1]-L[1][1]<8?' Casi empatado con '+L[1][0]+' ('+L[1][1]+'%): pruébalas.':''))}
+  if(build==='Contraataque')why.push('Contraataque solo rinde si tus atacantes son rápidos; si no, cambia a Equilibrado.');
+  const lh0=line==='Elevado'?65:line==='Equilibrado'?d.lh:line==='Agresivo'?95:25,lh=(ST&&line===ST.line)?ST.lh:lh0;
+  const pk=r=>r[3]*10+r[2]/10;
+  const bandTop=(d.BANDA||[]).slice().sort((a,b)=>pk(b)-pk(a))[0];
+  const cnt={},prev={};let dev=0;
+  const out=sl.map(([pos],idx)=>{
+    const key=SPK2(pos,d),list=(d[key]||[]).slice().sort((a,b)=>pk(b)-pk(a));if(!list.length)return null;
+    cnt[key]=(cnt[key]||0)+1;const n=cnt[key],tot=sl.filter(s=>SPK2(s[0],d)===key).length;
+    const pt=list[0];let pick=pt,reason='Igual que los pros ('+pt[3]+'%).';
+    const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+    if(key==='MCO'&&pt[0]==='Shadow Striker'){const pm=list.find(r=>r[0]==='Playmaker'&&r[1]==='Balanced');
+      if(bandTop&&bandTop[0]==='Inside Forward'&&pm&&pm[3]>=pt[3]-10){pick=pm;reason='Cambio mío: con extremos Inside Forward, Playmaker reparte y crea; los pros lo usan casi igual ('+pm[3]+'% contra '+pt[3]+'%).'}}
+    if(key==='MCD'&&tot===2&&n===2&&prev.MCD){
+      const alt=list.find(r=>!same(r,prev.MCD)&&r[3]>=20&&((prev.MCD[0]==='Deep-Lying Playmaker')!==(r[0]==='Deep-Lying Playmaker')));
+      if(alt&&same(pick,prev.MCD)){pick=alt;reason='Cambio mío: en pareja de pivotes uno reparte y otro protege; los pros usan este rol ('+alt[3]+'%).'}}
+    if(key==='MC'&&tot===2&&n===2&&prev.MC&&same(pick,prev.MC)){const o=list.find(r=>!same(r,prev.MC)&&r[3]>=30);if(o){pick=o;reason='Cambio mío: dos medios con roles distintos se complementan; los pros lo usan ('+o[3]+'%).'}}
+    if(key==='DC'&&tot===2&&n===2&&prev.DC&&same(pick,prev.DC)){const o=list.find(r=>!same(r,prev.DC)&&r[3]>=25);if(o){pick=o;reason='Cambio mío: un delantero ataca el espacio y el otro baja a asociarse; los pros lo usan ('+o[3]+'%).'}}
+    if(key==='POR'&&line==='Elevado'){const sk=list.find(r=>r[0]==='Sweeper Keeper'&&r[1]==='Balanced');if(sk&&sk[3]>=20&&!same(sk,pick)){pick=sk;reason='Cambio mío: con línea alta el portero debe cubrir la espalda; los pros lo usan ('+sk[3]+'%).'}}
+    if(ST){for(const pr of ST.pref(key,n,tot)){const m=list.find(r=>r[0]===pr[0]&&r[1]===pr[1]&&(r[3]>=2||r[2]>=2));if(m){pick=m;reason='Estilo '+ST.n+': encaja con la idea de '+ST.d.toLowerCase().replace(/\.$/,'')+'. Pros '+m[3]+'%, comunidad '+m[2]+'%'+(m[3]<15?' (poco usado: es apuesta mía, pruébalo).':'.');break}}}
+    if(!same(pick,pt))dev++;
+    prev[key]=pick;
+    return {pos,pick,reason,top3:list.slice(0,3),prosTop:pt};
+  });
+  why.push(dev?('Me separo de los pros en '+dev+' posición'+(dev>1?'es':'')+' y lo explico en cada una.'):'No me separo de los pros en ninguna posición.');
+  return {build,line,lh,why,out,B,L,dev,st:ST?ST.n:null};
+}
+function showBot(f,box){
+  const P=botPlan(f);
+  const fmt=r=>rn({role:EN_ES[r[0]]||r[0],focus:FEN[r[1]]||r[1]},'MC').join(' · ');
+  const fp=(pos,r)=>rn({role:EN_ES[r[0]]||r[0],focus:FEN[r[1]]||r[1]},pos).join(' · ');
+  const rows=P.out.map(o=>{if(!o)return '';const same=(o.pick[0]+o.pick[1])===(o.prosTop[0]+o.prosTop[1]);
+    return '<div class="pl"><b>'+o.pos+'</b> <span class="tag" style="color:#35a0ff;border-color:#35a0ff">'+fp(o.pos,o.pick)+'</span><span class="small">pros '+o.pick[3]+'% · comunidad '+o.pick[2]+'%</span>'+(same?'':'<div class="small">Pros usan más: '+fp(o.pos,o.prosTop)+' ('+o.prosTop[3]+'%)</div>')+'<div class="small">'+o.reason+'</div><div class="small">Más opciones: '+o.top3.map(r=>fp(o.pos,r)+' '+r[3]+'%').join(' · ')+'</div></div>'}).join('');
+  box.innerHTML='<div class="card"><h3>🤖 Lo que usaría el bot (fiel a los pros)</h3><div class="r"><span>Estilo de creación de juego</span><b>'+P.build+'</b></div><div class="r"><span>Enfoque defensivo</span><b>'+P.line+' · línea '+P.lh+'</b></div>'+P.why.map(x=>'<div class="small" style="margin-top:4px">• '+x+'</div>').join('')+'</div><div class="card"><h3>🤖 Roles que elegiría el bot</h3>'+rows+'</div>';
+}
+
+const GD={
+'4-2-1-3':{build:'Contraataque',line:'Equilibrado',lv:55,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Box Crasher','Balanced'],['Holding','Defend']],MCO:[['Shadow Striker','Attack']],BANDA:[['Inside Forward','Attack']],DC:[['Advanced Forward','Attack']]}},
+'4-4-1-1':{build:'Contraataque',line:'Equilibrado',lv:45,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced'],['Holding','Defend']],MCO:[['Shadow Striker','Attack']],BANDA:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]}},
+'4-1-2-1-2':{build:'Pase corto',line:'Equilibrado',lv:40,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Holding','Defend']],MC:[['Box-to-Box','Balanced']],MCO:[['Classic 10','Attack']],DC:[['Target Forward','Attack'],['Advanced Forward','Attack']]}},
+'4-2-2-2':{build:'Pase corto',line:'Equilibrado',lv:40,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Holding','Defend'],['Box Crasher','Balanced']],MCO:[['Playmaker','Balanced'],['Shadow Striker','Attack']],DC:[['Target Forward','Attack'],['Advanced Forward','Attack']]}},
+'4-3-3 Ataque':{build:'Contraataque',line:'Equilibrado',lv:60,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced'],['Holding','Defend']],MCO:[['Shadow Striker','Attack']],BANDA:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]}}};
+const KG={
+'4-2-1-3':{build:'Balanceado',line:'Equilibrado',lv:60,code:'HZjHoN5NRDz#',tip:'El CAM es el conector; no subas a los dos pivotes a la vez.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend'],['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Deep-Lying Playmaker','Build-Up']],MCO:[['Playmaker','Balanced']],BANDA:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]}},
+'4-4-1-1':{build:'Balanceado',line:'Equilibrado',lv:60,code:'6#UkB?6AE4m7',tip:'El segundo punta debe ser finalizador, es la posición clave.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced']],BANDA:[['Inside Forward','Balanced']],MCO:[['Shadow Striker','Attack']],DC:[['Advanced Forward','Attack']]}},
+'4-3-1-2':{build:'Balanceado',line:'Equilibrado',lv:60,code:'poBzaN5vznVq (el texto de la guía da otro, ooAyZM4uymMp: verifica en el juego)',tip:'Pasa rápido por el mediapunta y mantén al Contención en el centro.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MC:[['Box-to-Box','Balanced']],MCD:[['Holding','Defend']],MCO:[['Shadow Striker','Attack']],DC:[['Advanced Forward','Attack']]}},
+'4-1-2-1-2':{build:'Balanceado',line:'Equilibrado',lv:60,code:'zwM9k3L79xf&',tip:'No subas a los dos laterales a la vez salvo que necesites gol.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Balanced'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MCD:[['Holding','Defend']],MC:[['Box-to-Box','Balanced']],MCO:[['Shadow Striker','Attack']],DC:[['Advanced Forward','Attack']]}},
+'4-2-3-1':{build:'Balanceado',line:'Equilibrado',lv:60,code:'xYJb3Bj37tdy',tip:'Los dos pivotes son pase seguro; no bajes la línea de más al ir ganando.',r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Defend'],['Fullback','Defend']],DFC:[['Defender','Defend']],MCD:[['Deep-Lying Playmaker','Build-Up']],BANDA:[['Inside Forward','Balanced']],MCO:[['Playmaker','Balanced']],DC:[['Advanced Forward','Attack']]}}};
 function kgRole(f,key,n){const g=KG[f]&&KG[f].r[key];return g?g[Math.min(n,g.length)-1]:null}
 const RBG={
 '4-4-1-1':{who:'Tekkz',build:'Pase corto',line:'Elevado',lv:61,r:{POR:[['Goalkeeper','Defend']],LAT:[['Fullback','Balanced'],['Fullback','Balanced']],DFC:[['Defender','Defend']],MC:[['Deep-Lying Playmaker','Build-Up']],MCO:[['Playmaker','Balanced']],BANDA:[['Inside Forward','Balanced']],DC:[['Advanced Forward','Attack']]}},
